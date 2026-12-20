@@ -102,12 +102,16 @@ is `com.igprod.nasdeck`, from the app's name before it became Nasvue.
 
 ## License
 
-Nasvue is released under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). You can read, build, change and
-share the code for personal use, study, hobby projects and noncommercial organizations. Commercial use is not
-allowed: you can't sell the app or your build of it, put it in a paid product, or use it to run a business. For other
-terms, write to [nasvue@igprod.net](mailto:nasvue@igprod.net).
+Nasvue is released under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
 
-This license covers everything in the repository, including the `web/` folder.
+You can use the app, customize it, build your own version and run it with your own NAS. Home setups, local and hobby
+projects, study, and schools or charities are all fine. You can also share the code and your changes for free, as
+long as you include [LICENSE.md](LICENSE.md).
+
+You can't sell Nasvue or your build of it, put it in a paid product or service, or use it to run a business. For
+commercial use, write to [nasvue@igprod.net](mailto:nasvue@igprod.net).
+
+This applies to everything in the repository, including the `web/` folder.
 
 The Inter font is under the SIL Open Font License ([docs/licenses/Inter-OFL.txt](docs/licenses/Inter-OFL.txt)). The
 libraries the app uses keep their own licenses.
