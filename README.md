@@ -6,8 +6,6 @@ from your phone: storage, files, photos, Docker, packages, users, security and m
 The app talks to your NAS directly. There is no Nasvue server in between, and since version 0.4.1 the app has no ads,
 no analytics and no crash reporting. The code is public so you can check that for yourself.
 
-[Get Nasvue on Google Play](https://play.google.com/store/apps/details?id=com.igprod.nasdeck)
-
 > Nasvue is an independent app. It is not made, sponsored or endorsed by Synology Inc.
 
 <p align="center">
