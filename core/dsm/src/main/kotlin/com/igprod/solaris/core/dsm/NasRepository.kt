@@ -75,6 +75,7 @@ class NasRepository private constructor(context: Context) {
 
     init {
         restorePackages()
+        scope.launch { NasSshHosts.keepOnly(appContext, store.all().map { it.id }) }
     }
 
     /**

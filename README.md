@@ -53,10 +53,10 @@ Some features are part of Nasvue Pro, a one-time purchase on Google Play with a 
 - The app connects to your NAS, to your DNS resolver, and to Google Play for purchases and updates. Google Play's
   billing library also sends Google its own diagnostics. Nothing else.
 
-We wrote a security self-assessment of version 0.4.1:
-[PDF](docs/security/nasvue-0.4.1-security-self-assessment.pdf) and [HTML](docs/security/self-assessment-0.4.1.html).
-It lists 30 checks and how each one was done: 24 passed, 2 failed and are fixed in the source code since then, and 4
-were not tested. It is the developer's own review, not an independent audit.
+We wrote a security self-assessment of version 0.4.2:
+[PDF](docs/security/nasvue-0.4.2-security-self-assessment.pdf) and [HTML](docs/security/self-assessment-0.4.2.html).
+It lists 31 checks and how each one was done: 28 passed, none failed, and 3 were not tested. Two problems found in
+0.4.1 are fixed in 0.4.2 and checked on a phone. It is the developer's own review, not an independent audit.
 
 The privacy policy is in [PRIVACY.md](PRIVACY.md).
 

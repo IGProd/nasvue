@@ -63,8 +63,10 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.editableText
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -341,11 +343,18 @@ private fun DialogButton(label: String, filled: Boolean, danger: Boolean, enable
 }
 
 /**
- * For a field that holds a password. Compose gives accessibility services the text typed in a secure field, where
- * Android's own password fields give dots: marked sensitive, from Android 14 the field is shown only to
- * accessibility tools, such as TalkBack, and autofill services get its text when it is saved, not when asked to fill.
+ * For a field that holds a password, [text] being what is typed in it. Compose gives accessibility services the
+ * text of a secure field, where Android's own password fields give dots. Here they get one dot per character, on
+ * every Android version, unless the password is shown ([masked] false). The field is also marked sensitive, so from
+ * Android 14 only accessibility tools, such as TalkBack, see it at all. Autofill reads the field's input text, which
+ * stays whole, so saving the password still works.
  */
-fun Modifier.sensitiveData(): Modifier = semantics { isSensitiveData = true }
+fun Modifier.sensitiveData(text: CharSequence, masked: Boolean = true): Modifier = semantics {
+    isSensitiveData = true
+    if (masked) editableText = AnnotatedString(PasswordDot.toString().repeat(text.length))
+}
+
+private const val PasswordDot = '\u2022'
 
 /**
  * A one-line input in the app's style: a white glass field under its [label]. [password] hides what
@@ -390,7 +399,7 @@ fun SolarisField(
         if (password) {
             BasicSecureTextField(
                 state = field,
-                modifier = Modifier.sensitiveData(),
+                modifier = Modifier.sensitiveData(field.text),
                 textStyle = style,
                 keyboardOptions = keyboard,
                 onKeyboardAction = action,

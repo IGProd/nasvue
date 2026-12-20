@@ -22,8 +22,8 @@ android {
         applicationId = "com.igprod.nasdeck"
         // Each upload to Google Play needs a higher versionCode (1 went to internal testing on 5 Dec 2026; 6, 0.3.3, and
         // 7, 0.3.4, are built from the release/0.3 branch, so this branch goes on at 8).
-        versionCode = 9
-        versionName = "0.4.1"
+        versionCode = 10
+        versionName = "0.4.2"
     }
 
     signingConfigs {

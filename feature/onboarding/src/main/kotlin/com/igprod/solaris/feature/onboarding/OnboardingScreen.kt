@@ -855,7 +855,7 @@ private fun GlassField(
         if (password) {
             BasicSecureTextField(
                 state = field,
-                modifier = Modifier.sensitiveData(),
+                modifier = Modifier.sensitiveData(field.text, masked = !reveal),
                 inputTransformation = input,
                 textStyle = style,
                 keyboardOptions = keyboard,
