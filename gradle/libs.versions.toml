@@ -8,8 +8,7 @@ androidxCore = "1.19.1"
 androidxLifecycle = "2.11.1"
 androidxNavigation3 = "1.2.2"
 androidxWork = "2.12.0"
-billing = "9.1.0"
-# ConnectBot's SSH client (cbssh) and its terminal view (libvterm), as ConnectBot itself uses them (Terminal, Pro).
+# ConnectBot's SSH client (cbssh) and its terminal view (libvterm), as ConnectBot itself uses them (Terminal).
 connectbotSsh = "0.6.11"
 connectbotTerminal = "0.4.0"
 # Tink, which the SSH client already brings: Terminal checks Ed25519 host key signatures with it.
@@ -18,8 +17,6 @@ junit4 = "4.13.2"
 kotlin = "2.5.0"
 kotlinxCoroutines = "1.11.0"
 orgJson = "20260814"
-# Google Play's in-app updates: the app asks for a newer version Play has.
-playAppUpdate = "2.1.0"
 robolectric = "4.18.1"
 roborazzi = "1.81.0"
 # Patched libraries for the Android Lint tool only (see build.gradle.kts); they do not ship in the app.
@@ -50,12 +47,10 @@ androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-
 androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "androidxWork" }
 androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "androidxNavigation3" }
 androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "androidxNavigation3" }
-billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "billing" }
 junit = { module = "junit:junit", version.ref = "junit4" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 org-json = { module = "org.json:json", version.ref = "orgJson" }
-play-app-update = { module = "com.google.android.play:app-update", version.ref = "playAppUpdate" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
 kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }

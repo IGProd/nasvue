@@ -115,7 +115,6 @@ private val MenuGroups = listOf(
         R.string.menu_group_account,
         listOf(
             MenuItem(Screen.Personal, DesignR.drawable.sol_ic_user, R.string.menu_personal),
-            MenuItem(Screen.Pro, DesignR.drawable.sol_ic_crown, R.string.menu_pro),
             MenuItem(null, DesignR.drawable.sol_ic_drives, R.string.menu_accounts),
         ),
     ),

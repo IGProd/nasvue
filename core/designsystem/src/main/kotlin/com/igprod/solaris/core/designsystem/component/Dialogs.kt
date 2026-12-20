@@ -101,10 +101,9 @@ private val FieldText = TextStyle(fontFamily = InterFamily, fontWeight = FontWei
 private val FieldLabel = TextStyle(fontFamily = InterFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
 
 /**
- * One action of an [ActionSheet]. [danger] draws it red: it removes or stops something. [pro] adds the
- * crown of Nasvue Pro: on the free plan the action opens the Pro page.
+ * One action of an [ActionSheet]. [danger] draws it red: it removes or stops something.
  */
-data class SheetAction(val label: String, val danger: Boolean = false, val pro: Boolean = false, val onClick: () -> Unit)
+data class SheetAction(val label: String, val danger: Boolean = false, val onClick: () -> Unit)
 
 /**
  * A window over the screen, with the app's own veil instead of the platform's dim. [onDismiss] runs
@@ -200,10 +199,6 @@ fun ActionSheet(
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f, fill = false),
                                     )
-                                    if (action.pro) {
-                                        Spacer(Modifier.width(8.dp))
-                                        ArtIcon(R.drawable.sol_ic_crown, 18.dp)
-                                    }
                                 }
                             }
                         }

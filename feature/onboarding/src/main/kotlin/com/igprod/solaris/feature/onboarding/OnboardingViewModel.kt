@@ -230,14 +230,6 @@ class OnboardingViewModel(private val repository: NasRepository, start: Step, ed
         }
     }
 
-    /** Whether [signIn] now would keep a second NAS on this phone, which is Nasvue Pro ([NasRepository.addsSecondNas]). */
-    fun addsSecondNas(): Boolean {
-        val form = state.value.form
-        // A form signIn refuses saves nothing.
-        val port = form.port.toIntOrNull() ?: return false
-        return repository.addsSecondNas(DsmEndpoint(form.host.trim(), port, form.https), form.account.trim(), state.value.editing)
-    }
-
     /** Opens the demo NAS: sample data on every page, nothing sent anywhere ([DemoNas]). */
     fun tryDemo() = enter { repository.signIn(DemoNas.endpoint, null, DemoNas.ACCOUNT, DemoNas.PASSWORD) }
 

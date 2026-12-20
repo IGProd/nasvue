@@ -40,7 +40,6 @@ import com.igprod.solaris.core.designsystem.theme.SolarisType
 import com.igprod.solaris.core.dsm.HistoryRange
 import com.igprod.solaris.core.dsm.HistoryResource
 import com.igprod.solaris.core.dsm.UsageHistory
-import com.igprod.solaris.core.pro.rememberProGate
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -74,17 +73,16 @@ internal fun averagedDown(values: List<Float>, count: Int): List<Float> {
 }
 
 /**
- * The history of a Monitor tab (Nasvue Pro): DSM's usage history of [resource] over 7 days, 30 days,
+ * The history of a Monitor tab: DSM's usage history of [resource] over 7 days, 30 days,
  * 6 months or 12 months, with its average and peak. DSM keeps it only when usage history is on in
  * Resource Monitor; the card offers to turn it on.
  */
 @Composable
 internal fun HistoryCard(resource: HistoryResource, viewModel: HistoryViewModel) {
-    val proGate = rememberProGate()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val state = uiState
     var askOn by remember { mutableStateOf(false) }
-    if (proGate.unlocked) LaunchedEffect(resource) { viewModel.show(resource) }
+    LaunchedEffect(resource) { viewModel.show(resource) }
     GlassCard(fill = GlassDefaults.PaleFill) {
         Column(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 18.dp)) {
             Text(
@@ -98,7 +96,7 @@ internal fun HistoryCard(resource: HistoryResource, viewModel: HistoryViewModel)
             SolarisChipTabs(
                 tabs = Ranges.map { stringResource(it.second) },
                 selected = Ranges.indexOfFirst { it.first == state.range },
-                onSelect = { index -> proGate { viewModel.show(resource, Ranges[index].first) } },
+                onSelect = { index -> viewModel.show(resource, Ranges[index].first) },
                 modifier = Modifier.padding(horizontal = 14.dp),
                 equalWidths = true,
                 height = 32.dp,
@@ -107,9 +105,6 @@ internal fun HistoryCard(resource: HistoryResource, viewModel: HistoryViewModel)
             Spacer(Modifier.height(16.dp))
             val history = state.history
             when {
-                !proGate.unlocked -> Note(stringResource(R.string.monitor_history_pro), stringResource(R.string.monitor_history_see_pro)) {
-                    proGate {}
-                }
                 state.keptFailure != null -> Note(failureText(state.keptFailure), stringResource(DesignR.string.action_retry), onAction = viewModel::retry)
                 state.kept == null -> Note(stringResource(R.string.monitor_history_loading))
                 state.kept == false -> {

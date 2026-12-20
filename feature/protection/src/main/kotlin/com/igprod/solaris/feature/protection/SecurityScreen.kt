@@ -67,7 +67,6 @@ import com.igprod.solaris.core.model.ScanSeverity
 import com.igprod.solaris.core.model.SecurityScan
 import com.igprod.solaris.core.model.SignInSettings
 import com.igprod.solaris.core.model.TwoFactorScope
-import com.igprod.solaris.core.pro.rememberProGate
 import java.text.DateFormat
 import java.util.Date
 import com.igprod.solaris.core.designsystem.R as DesignR
@@ -117,11 +116,10 @@ internal fun SecurityScreen(
     var category by rememberSaveable { mutableStateOf<String?>(null) }
     var unblocking by remember { mutableStateOf<BlockedAddress?>(null) }
     var disallowing by remember { mutableStateOf<BlockedAddress?>(null) }
-    // Auto Block's page shows the block list or the allow list; the rule and the add dialogs are Pro.
+    // Auto Block's page shows the block list or the allow list.
     var allowList by rememberSaveable { mutableStateOf(false) }
     var editingRule by remember { mutableStateOf(false) }
     var adding by remember { mutableStateOf(false) }
-    val proGate = rememberProGate()
     var certificateShown by remember { mutableStateOf<NasCertificate?>(null) }
     var certificateAsk by remember { mutableStateOf<CertificateAsk?>(null) }
     var editingAccounts by remember { mutableStateOf(false) }
@@ -179,8 +177,8 @@ internal fun SecurityScreen(
                     // The section's list grows from the round + button, where Users and Files keep theirs.
                     val add: Pair<Int, () -> Unit>? = when (shown) {
                         SecuritySection.Checks, SecuritySection.Connections, SecuritySection.Accounts, SecuritySection.SignIn, SecuritySection.Dos -> null
-                        SecuritySection.Blocked -> R.string.security_add_address to { proGate { adding = true } }
-                        SecuritySection.Certificates -> R.string.certificates_new to { proGate { certificateAsk = CertificateAsk.New } }
+                        SecuritySection.Blocked -> R.string.security_add_address to { adding = true }
+                        SecuritySection.Certificates -> R.string.certificates_new to { certificateAsk = CertificateAsk.New }
                     }
                     add?.let { (label, onClick) ->
                         SolarisFab(
@@ -200,13 +198,13 @@ internal fun SecurityScreen(
                             security.autoBlock,
                             allowList = allowList,
                             onList = { allowList = it },
-                            onChangeRule = { proGate { editingRule = true } },
+                            onChangeRule = { editingRule = true },
                             onUnblock = { unblocking = it },
-                            onDisallow = { address -> proGate { disallowing = address } },
+                            onDisallow = { address -> disallowing = address },
                         )
                         SecuritySection.Accounts -> Accounts(
                             state,
-                            onChange = { proGate { editingAccounts = true } },
+                            onChange = { editingAccounts = true },
                             onUnlock = { unlocking = it },
                         )
                         SecuritySection.SignIn -> SignInPage(
@@ -241,7 +239,6 @@ internal fun SecurityScreen(
         CertificateSheet(
             shown,
             others = state.certificates.orEmpty().filter { it.id != shown.id },
-            proGate = proGate,
             onAsk = { ask ->
                 certificateShown = null
                 certificateAsk = ask
@@ -528,8 +525,8 @@ private fun Checks(state: SecurityUiState, category: String?) {
 }
 
 /**
- * Auto Block's rule with "Change rule" (Pro), then its block list (each with "Unblock") or its allow
- * list (each with "Remove", Pro); the page's + button adds an address (Pro).
+ * Auto Block's rule with "Change rule", then its block list (each with "Unblock") or its allow
+ * list (each with "Remove"); the page's + button adds an address.
  */
 @Composable
 private fun Blocked(
@@ -596,7 +593,7 @@ private fun Blocked(
 }
 
 /**
- * Account Protection: its rules, with "Change" (Pro), then the accounts and trusted clients it locked out, each with
+ * Account Protection: its rules, with "Change", then the accounts and trusted clients it locked out, each with
  * "Unlock".
  */
 @Composable

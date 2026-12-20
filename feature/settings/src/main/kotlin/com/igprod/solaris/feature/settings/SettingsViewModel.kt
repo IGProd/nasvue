@@ -542,7 +542,7 @@ class SettingsViewModel(private val repository: NasRepository, private val only:
         }
     }
 
-    /** Reads the dashboard and the storage again and writes the health report (Pro, gated by the screen). */
+    /** Reads the dashboard and the storage again and writes the health report. */
     fun makeReport() {
         if (state.value.reporting) return
         state.update { it.copy(reporting = true) }
@@ -566,7 +566,7 @@ class SettingsViewModel(private val repository: NasRepository, private val only:
         state.update { it.copy(report = null) }
     }
 
-    /** Sends the Wake-on-LAN packet of the NAS shown on the phone's network (Pro, gated by the screen). */
+    /** Sends the Wake-on-LAN packet of the NAS shown on the phone's network. */
     fun wake() {
         viewModelScope.launch {
             val notice = attempt { repository.wake() }.fold(

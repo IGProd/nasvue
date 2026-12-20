@@ -34,13 +34,6 @@
     <string name="menu_downloads">Downloads</string>
     <string name="menu_notifications">Notifications</string>
     <string name="menu_personal">Personal</string>
-    <string name="menu_pro">Nasvue Pro</string>
     <string name="menu_accounts">Add or switch NAS</string>
     <string name="pane_nothing_open">Pages you open show here.</string>
-
-    <!-- The required update: Google Play has a newer Nasvue, which everyone takes, with no "Later". -->
-    <string name="update_title">A new Nasvue is ready</string>
-    <string name="update_body">Update from Google Play to keep using the app. Your NAS, sign-ins and settings stay as they are.</string>
-    <string name="update_now">Update now</string>
-    <string name="update_failed">Google Play could not install the update. Check the connection and the phone\'s free space, then try again.</string>
 </resources>

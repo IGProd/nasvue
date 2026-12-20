@@ -25,7 +25,6 @@ import com.igprod.solaris.core.designsystem.theme.largestSize
 import com.igprod.solaris.core.designsystem.theme.SolarisColors
 import com.igprod.solaris.core.designsystem.theme.SolarisTheme
 import com.igprod.solaris.core.designsystem.theme.ThemeChoice
-import com.igprod.solaris.core.pro.ProStore
 import com.igprod.solaris.feature.settings.alerts.OldPush
 import com.igprod.solaris.feature.settings.widget.NasWidget
 import com.igprod.solaris.feature.storage.FilesStart
@@ -71,8 +70,6 @@ class MainActivity : ComponentActivity() {
             ) {
                 SolarisTheme {
                     SolarisApp()
-                    // A newer Nasvue on Google Play comes before anything else.
-                    RequiredUpdate()
                 }
             }
         }
@@ -86,12 +83,6 @@ class MainActivity : ComponentActivity() {
     /** A transfer notification was tapped: Files opens on its Transfers tab. */
     private fun opened(intent: Intent?) {
         if (intent?.getStringExtra(FilesStart.EXTRA_OPEN) == FilesStart.OPEN_TRANSFERS) FilesStart.showTransfers()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        // Google Play tells what this account owns, also a payment finished while the app was away.
-        ProStore.get(this).refresh()
     }
 
     override fun onStop() {

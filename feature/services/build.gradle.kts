@@ -18,7 +18,6 @@ android {
 dependencies {
     implementation(projects.core.model)
     implementation(projects.core.dsm)
-    implementation(projects.core.pro)
     implementation(libs.androidx.activity.compose)
 
     testImplementation(libs.robolectric)

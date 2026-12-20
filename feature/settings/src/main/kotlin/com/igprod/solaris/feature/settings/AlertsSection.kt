@@ -22,19 +22,16 @@ import com.igprod.solaris.core.designsystem.component.SectionLabel
 import com.igprod.solaris.core.designsystem.component.ToggleRow
 import com.igprod.solaris.core.designsystem.theme.SolarisColors
 import com.igprod.solaris.core.designsystem.theme.SolarisType
-import com.igprod.solaris.core.pro.rememberProGate
 import com.igprod.solaris.feature.settings.alerts.NasAlerts
 
 /**
- * Settings > Phone alerts (Pro): the switch of [NasAlerts] (the phone reads DSM every 15 minutes). On the free
- * plan it opens the Pro page; on Android 13 and later it asks for the notification permission first.
- * Instant alerts (DSM's webhook through a relay) went away in 0.4.1: the app talks only to the NAS, and to Google
- * Play for Pro and updates.
+ * Settings > Phone alerts: the switch of [NasAlerts] (the phone reads DSM every 15 minutes). On Android 13 and
+ * later it asks for the notification permission first.
+ * Instant alerts (DSM's webhook through a relay) went away in 0.4.1: the app talks only to the NAS.
  */
 @Composable
 internal fun AlertsSection() {
     val context = LocalContext.current
-    val proGate = rememberProGate()
     var on by remember { mutableStateOf(NasAlerts.enabled(context)) }
     var allowed by remember { mutableStateOf(NasAlerts.allowed(context)) }
     var refused by remember { mutableStateOf(false) }
@@ -58,27 +55,23 @@ internal fun AlertsSection() {
         Column {
             ToggleRow(
                 stringResource(R.string.settings_alerts),
-                checked = on && proGate.unlocked,
+                checked = on,
                 onCheckedChange = { wanted ->
                     if (!wanted) {
                         NasAlerts.enable(context, false)
                         on = false
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !NasAlerts.allowed(context)) {
+                        permission.launch(Manifest.permission.POST_NOTIFICATIONS)
                     } else {
-                        proGate {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !NasAlerts.allowed(context)) {
-                                permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                            } else {
-                                NasAlerts.enable(context, true)
-                                on = true
-                            }
-                        }
+                        NasAlerts.enable(context, true)
+                        on = true
                     }
                 },
                 body = stringResource(R.string.settings_alerts_body),
             )
         }
     }
-    if ((on && proGate.unlocked || refused) && !allowed) {
+    if ((on || refused) && !allowed) {
         Text(
             stringResource(R.string.settings_alerts_denied),
             style = SolarisType.ReadingLabel,

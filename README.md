@@ -39,8 +39,7 @@ owning a NAS.
 - **Terminal**: SSH to the NAS, with host-key checks.
 - **On the phone**: alerts about every 15 minutes, a home-screen widget, a Quick Settings tile and Wake-on-LAN.
 
-Some features are part of Nasvue Pro, a one-time purchase on Google Play with a 7-day free trial.
-[docs/PRO.md](docs/PRO.md) lists which ones.
+Every feature is free. There is no paid version and nothing to buy.
 
 ## Privacy and security
 
@@ -48,13 +47,14 @@ Some features are part of Nasvue Pro, a one-time purchase on Google Play with a 
   Keystore.
 - HTTPS is on by default. A self-signed certificate is shown to you, with its fingerprint, before the app trusts it,
   and after that the app accepts that certificate and no other.
-- The app connects to your NAS, to your DNS resolver, and to Google Play for purchases and updates. Google Play's
-  billing library also sends Google its own diagnostics. Nothing else.
+- The app connects to your NAS and to your DNS resolver. Nothing else: since version 0.4.3 it has no Google Play
+  billing and no in-app updates.
 
 We wrote a security self-assessment of version 0.4.2:
 [PDF](docs/security/nasvue-0.4.2-security-self-assessment.pdf) and [HTML](docs/security/self-assessment-0.4.2.html).
 It lists 31 checks and how each one was done: 28 passed, none failed, and 3 were not tested. Two problems found in
 0.4.1 are fixed in 0.4.2 and checked on a phone. It is the developer's own review, not an independent audit.
+Version 0.4.3 removes Google Play billing and in-app updates, which the report still describes.
 
 The privacy policy is in [PRIVACY.md](PRIVACY.md).
 
@@ -67,7 +67,7 @@ downloads Gradle itself.
 ./gradlew :app:assembleDebug
 ```
 
-The APK lands in `app/build/outputs/apk/debug/`. Debug builds open every Pro feature, so you can try everything.
+The APK lands in `app/build/outputs/apk/debug/`.
 
 Unit tests and lint:
 
@@ -78,8 +78,8 @@ Unit tests and lint:
 Pictures of the screens, drawn with sample data and no device (Roborazzi), are made with `-Pscreenshots`. The
 commands are listed at the top of [web/site/graphics.py](web/site/graphics.py).
 
-A release build checks the APK's signature and Google Play's purchase signatures before it unlocks Pro. It needs the
-publisher's values, which are not in the repository; [docs/PRO.md](docs/PRO.md) explains them.
+A release build is signed with the key named in a `keystore.properties` file at the root (`storeFile`, `storePassword`,
+`keyAlias`, `keyPassword`), which is not in the repository. Without that file the release APK is left unsigned.
 
 The code still uses the project's first working name: Kotlin packages are `com.igprod.solaris`, and the application ID
 is `com.igprod.nasdeck`, from the app's name before it became Nasvue.
@@ -88,11 +88,10 @@ is `com.igprod.nasdeck`, from the app's name before it became Nasvue.
 
 | Path | What is there |
 |---|---|
-| `app/` | The application: navigation, the side menu and the bottom bar, in-app updates. |
+| `app/` | The application: navigation, the side menu and the bottom bar. |
 | `core/dsm/` | The DSM web API client: sign-in, two-step verification, certificate trust, every API the screens call, and the demo NAS. |
 | `core/model/` | Plain data classes for what the NAS reports. |
 | `core/designsystem/` | Theme, colours, fonts and shared Compose components. |
-| `core/pro/` | Google Play Billing, the free trial and the Pro gates. |
 | `feature/*/` | One module per area: home, onboarding, modules, storage, monitor, services, protection, settings, terminal, photos. |
 | `build-logic/` | Gradle convention plugins shared by the modules. |
 | `tools/security/mock_dsm.py` | The stand-in DSM server used for the security tests. |

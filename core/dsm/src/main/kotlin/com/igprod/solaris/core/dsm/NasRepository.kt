@@ -284,14 +284,6 @@ class NasRepository private constructor(context: Context) {
         return status
     }
 
-    /**
-     * Whether [signIn] with these values would keep a second NAS on this phone. The first NAS is free, a second one
-     * is Nasvue Pro (docs/PRO.md); the demo NAS never counts, so trying it first costs nothing, and changing it into
-     * a real NAS adds one.
-     */
-    fun addsSecondNas(endpoint: DsmEndpoint, account: String, replacing: String? = null): Boolean =
-        secondNas(savedAccounts.value, endpoint, account, replacing)
-
     /** Shows the saved NAS [id] instead of the one before; it signs in with the next request. */
     suspend fun switchTo(id: String) {
         if (savedNas.value?.id == id || store.all().none { it.id == id }) return
@@ -403,16 +395,6 @@ class NasRepository private constructor(context: Context) {
             instance ?: NasRepository(context.applicationContext).also { instance = it }
         }
     }
-}
-
-/**
- * Whether saving [endpoint] and [account] among [saved] keeps two NAS besides the demo. The sign-in replaces the NAS
- * [replacing], or the one with the same account at the same address, as [NasRepository.signIn] does.
- */
-internal fun secondNas(saved: List<SavedNas>, endpoint: DsmEndpoint, account: String, replacing: String?): Boolean {
-    if (endpoint.isDemo) return false
-    val known = saved.firstOrNull { it.id == replacing } ?: saved.firstOrNull { it.sameAccount(endpoint, account) }
-    return saved.any { !it.endpoint.isDemo && it.id != known?.id }
 }
 
 /** The same DSM account at the same address (DSM account names ignore case, and so do host names). */

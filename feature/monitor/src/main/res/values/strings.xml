@@ -322,14 +322,12 @@
     <string name="network_firewall_address_needed">Type a full IP address, such as 192.168.1.20.</string>
     <string name="network_firewall_subnet_needed">Type the network address and a mask, such as 255.255.255.0 or 24.</string>
     <string name="network_firewall_country_needed">Choose at least one country.</string>
-    <!-- History card of the CPU, RAM and Network tabs (Nasvue Pro): DSM's usage history. -->
+    <!-- History card of the CPU, RAM and Network tabs: DSM's usage history. -->
     <string name="monitor_history">History</string>
     <string name="monitor_history_week">7 days</string>
     <string name="monitor_history_month">30 days</string>
     <string name="monitor_history_half_year">6 months</string>
     <string name="monitor_history_year">12 months</string>
-    <string name="monitor_history_pro">History charts are part of Nasvue Pro: CPU, memory and network over the last 7 days, 30 days, 6 months and 12 months.</string>
-    <string name="monitor_history_see_pro">See Pro</string>
     <string name="monitor_history_off">DSM keeps no usage history. Turn it on and DSM records CPU, memory and network use from now on.</string>
     <string name="monitor_history_turn_on">Turn on</string>
     <string name="monitor_history_on_title">Keep usage history?</string>

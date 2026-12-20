@@ -25,7 +25,6 @@ import com.igprod.solaris.core.designsystem.component.LoadingRows
 import com.igprod.solaris.core.designsystem.component.SolarisField
 import com.igprod.solaris.core.dsm.LOG_PAGE
 import com.igprod.solaris.core.dsm.LogQuery
-import com.igprod.solaris.core.pro.rememberProGate
 import kotlinx.coroutines.delay
 import java.text.NumberFormat
 import java.time.LocalDate
@@ -166,8 +165,6 @@ internal fun DockerScreen(
             viewModel.closeSettings()
         }
     }
-    // Beyond start and stop, Docker is Nasvue Pro (docs/PRO.md).
-    val proGate = rememberProGate()
     BackHandler(enabled = log != null) { viewModel.closeLog() }
     BackHandler(enabled = settings != null && log == null) { leaveSettings() }
 
@@ -193,13 +190,13 @@ internal fun DockerScreen(
                     },
                 )
                 if (log == null && settings == null && state.failure == null) {
-                    add(MenuChoice(stringResource(R.string.docker_import)) { proGate { onImport() } })
+                    add(MenuChoice(stringResource(R.string.docker_import)) { onImport() })
                 }
             },
         ) {
             Spacer(Modifier.height(18.dp))
             if (log != null) {
-                LogView(log, onQuery = { query -> if (query == log.query) viewModel.showLog(query) else proGate { viewModel.showLog(query) } })
+                LogView(log, onQuery = { query -> viewModel.showLog(query) })
             } else if (settings != null) {
                 val shown = state.containers.firstOrNull { it.name == settings.name }
                 ContainerSettingsView(
@@ -210,7 +207,7 @@ internal fun DockerScreen(
                     otherNames = state.containers.map { it.name }.filter { it != settings.name },
                     onStop = { shown?.let { ask = DockerAsk.Stop(it) } },
                     onRetry = { viewModel.openSettings(settings.name) },
-                    onSave = { changed -> proGate { viewModel.saveSettings(changed) } },
+                    onSave = { changed -> viewModel.saveSettings(changed) },
                 )
             } else {
                 state.importing?.let { ImportCard(it) }
@@ -234,7 +231,7 @@ internal fun DockerScreen(
                         MessageCard(failureText(state.failure), action = stringResource(DesignR.string.action_retry), onAction = viewModel::load)
                     tab == DockerTab.Containers.ordinal ->
                         Containers(state, onPick = { container = it }, onStart = { viewModel.act(it, ContainerAction.Start) })
-                    tab == DockerTab.Projects.ordinal -> Projects(state, onPick = { project = it }, onStart = { started -> proGate { viewModel.runProject(started, run = true) } })
+                    tab == DockerTab.Projects.ordinal -> Projects(state, onPick = { project = it }, onStart = { started -> viewModel.runProject(started, run = true) })
                     else -> Images(state, onPick = { image = it })
                 }
             }
@@ -264,7 +261,7 @@ internal fun DockerScreen(
                 // A package keeps its own containers' settings.
                 if (!current.fromPackage) add(SheetAction(stringResource(R.string.docker_settings)) { viewModel.openSettings(current.name) })
                 if (!current.running && !current.fromPackage) {
-                    add(SheetAction(stringResource(R.string.docker_delete), danger = true, pro = !proGate.unlocked) { proGate { ask = DockerAsk.Delete(current) } })
+                    add(SheetAction(stringResource(R.string.docker_delete), danger = true) { ask = DockerAsk.Delete(current) })
                 }
             },
             onDismiss = { container = null },
@@ -278,9 +275,9 @@ internal fun DockerScreen(
             leading = { ArtIcon(DesignR.drawable.sol_ic_cube_violet, 46.dp) },
             actions = listOf(
                 if (current.running) {
-                    SheetAction(stringResource(R.string.docker_stop), pro = !proGate.unlocked) { proGate { ask = DockerAsk.StopProject(current) } }
+                    SheetAction(stringResource(R.string.docker_stop)) { ask = DockerAsk.StopProject(current) }
                 } else {
-                    SheetAction(stringResource(R.string.docker_start), pro = !proGate.unlocked) { proGate { viewModel.runProject(current, run = true) } }
+                    SheetAction(stringResource(R.string.docker_start)) { viewModel.runProject(current, run = true) }
                 },
             ),
             onDismiss = { project = null },
@@ -293,12 +290,12 @@ internal fun DockerScreen(
             leading = { ArtIcon(DesignR.drawable.sol_ic_layers_violet, 46.dp) },
             actions = buildList {
                 if (picked.canUpdate && picked.key !in state.working) {
-                    add(SheetAction(stringResource(R.string.docker_update), pro = !proGate.unlocked) { proGate { ask = DockerAsk.Update(picked) } })
+                    add(SheetAction(stringResource(R.string.docker_update)) { ask = DockerAsk.Update(picked) })
                 }
                 picked.tags.forEach { tag ->
                     add(
-                        SheetAction(stringResource(R.string.docker_delete_tag, "${picked.repository}:$tag"), danger = true, pro = !proGate.unlocked) {
-                            proGate { ask = DockerAsk.DeleteImage(picked, tag) }
+                        SheetAction(stringResource(R.string.docker_delete_tag, "${picked.repository}:$tag"), danger = true) {
+                            ask = DockerAsk.DeleteImage(picked, tag)
                         },
                     )
                 }

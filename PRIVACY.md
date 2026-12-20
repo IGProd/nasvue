@@ -1,6 +1,6 @@
 # Nasvue privacy policy
 
-Last updated: December 13, 2026
+Last updated: December 20, 2026
 
 This policy explains what data the Nasvue Android app ("Nasvue", "the app") handles, where it goes and the choices
 you have. Nasvue is made by IGProd ([igprod.net](https://igprod.net)). For any privacy question or request, write to
@@ -10,7 +10,7 @@ you have. Nasvue is made by IGProd ([igprod.net](https://igprod.net)). For any p
 
 - Nasvue talks to your NAS directly. Your NAS address, DSM account and password go only to your NAS, and they stay on your phone, encrypted.
 - IGProd runs no server for the app, and the app sends nothing to IGProd.
-- The app has no ads, no analytics and no crash-reporting service. Purchases and updates go through Google Play.
+- The app has no ads, no analytics, no crash-reporting service and nothing to buy.
 
 ## Your NAS sign-in
 
@@ -35,7 +35,7 @@ page from your NAS in a window inside the app.
 "Find my NAS" looks for NAS devices on the network your phone is connected to. This search stays on your local
 network.
 
-## Photo backup (Nasvue Pro)
+## Photo backup
 
 Photo backup is off until you turn it on. Then the app reads the photos of your phone's camera folder, and its videos
 if you choose, and copies the new ones to the folder you pick on your NAS, about every 6 hours and when you ask. They go
@@ -43,16 +43,14 @@ straight from your phone to your NAS, over your own connection to it; none of th
 app keeps on your phone only which photos it has already copied. Turning Photo backup off stops it; what is on your NAS
 stays there.
 
-## Phone alerts (Nasvue Pro)
+## Phone alerts
 
 When you turn on Phone alerts, your phone reads your NAS about every 15 minutes and shows new DSM notifications and
 storage problems as phone notifications. Only your phone and your NAS take part.
 
 ## Crash reports
 
-The app sends no crash reports. If you allowed your phone to share usage and diagnostics data with Google, Android
-may send crash information to Google Play, which shows us crash summaries in Google Play Console. You choose this in
-your phone's settings, not in the app.
+The app sends no crash reports.
 
 ## Earlier versions
 
@@ -61,13 +59,9 @@ and offered Instant alerts (Nasvue Pro), which passed DSM's notification text th
 Cloudflare Workers. Version 0.4.1 removed all three. If you had turned Instant alerts on, the app removes their webhook
 from your NAS the next time it reaches it.
 
-## Purchases
-
-Nasvue Pro is a one-time purchase through Google Play. Google handles the payment, and IGProd never sees your card
-details. The app keeps the purchase on your phone to unlock Pro and checks it with Google Play. When a newer version
-of Nasvue is on Google Play, the app asks Google Play to install it. Google Play's billing library, which Google
-provides for in-app purchases, sends Google technical logs about its own work; Google handles them under its own
-privacy policy, and they hold nothing from your NAS.
+Versions 0.4.1 and 0.4.2 sold Nasvue Pro through Google Play, asked Google Play for newer versions, and carried
+Google Play's billing library, which sends Google technical logs about its own work. Version 0.4.3 removed all of
+it: every feature is free, and the app no longer talks to Google Play.
 
 ## What you share
 
@@ -81,7 +75,6 @@ menu.
 - Notifications: transfers and Phone alerts.
 - Foreground service and wake lock: so uploads and downloads go on while you use other apps.
 - Photos and videos: Photo backup only, asked when you turn it on.
-- Google Play billing: Nasvue Pro.
 
 ## Keeping and deleting data
 

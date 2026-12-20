@@ -112,7 +112,6 @@ import com.igprod.solaris.core.designsystem.theme.SolarisColors
 import com.igprod.solaris.core.designsystem.theme.SolarisType
 import com.igprod.solaris.core.designsystem.theme.frost
 import com.igprod.solaris.core.model.NasFile
-import com.igprod.solaris.core.pro.rememberProGate
 import com.igprod.solaris.feature.storage.R
 import com.igprod.solaris.feature.storage.fileFailureText
 import kotlinx.coroutines.launch
@@ -155,7 +154,6 @@ internal fun TextEditorScreen(
     val file = state.file ?: return
     val context = LocalContext.current
     val look = remember(context) { EditorLook(context) }
-    val proGate = rememberProGate()
     val scope = rememberCoroutineScope()
     val colours = if (SolarisColors.Dark) NightColours else DayColours
     val text = viewModel.text
@@ -226,7 +224,7 @@ internal fun TextEditorScreen(
         showMatch(if (next < 0) 0 else next)
     }
 
-    val save: () -> Unit = { proGate { viewModel.save() } }
+    val save: () -> Unit = { viewModel.save() }
     val leave: () -> Unit = {
         when {
             searching -> searching = false

@@ -67,7 +67,6 @@ import com.igprod.solaris.core.designsystem.theme.SolarisColors
 import com.igprod.solaris.core.designsystem.theme.SolarisType
 import com.igprod.solaris.core.designsystem.theme.frost
 import com.igprod.solaris.core.dsm.NasRepository
-import com.igprod.solaris.core.pro.rememberProGate
 import kotlinx.coroutines.launch
 import org.connectbot.terminal.ModifierManager
 import org.connectbot.terminal.Terminal
@@ -84,7 +83,7 @@ private const val MODIFIER_ALT = 2
 private const val MODIFIER_CTRL = 4
 
 /**
- * Terminal (Nasvue Pro): DSM's SSH service, then a shell on the NAS in use with its saved account. The
+ * Terminal: DSM's SSH service, then a shell on the NAS in use with its saved account. The
  * shell lives in [Shells], so Back leaves it running; Disconnect ends it.
  */
 @Composable
@@ -131,7 +130,6 @@ private fun SetupScreen(
     viewModel: TerminalViewModel,
     modifier: Modifier = Modifier,
 ) {
-    val proGate = rememberProGate()
     var askOn by remember { mutableStateOf(false) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(viewModel, lifecycle) {
@@ -159,8 +157,7 @@ private fun SetupScreen(
                 ToggleRow(
                     stringResource(R.string.terminal_ssh),
                     checked = service.enabled,
-                    // SSH is a DSM setting and its one place in the app: free, as it was in Settings.
-                    // The shell itself (Connect) is Nasvue Pro.
+                    // SSH is a DSM setting and this is its one place in the app.
                     onCheckedChange = { wanted -> if (wanted) askOn = true else viewModel.setSsh(false) },
                     body = if (service.enabled) stringResource(R.string.terminal_ssh_on, service.port) else stringResource(R.string.terminal_ssh_off),
                     busy = state.switching,
@@ -175,7 +172,7 @@ private fun SetupScreen(
             Spacer(Modifier.height(22.dp))
             GradientButton(
                 stringResource(if (end != null) R.string.terminal_connect_again else R.string.terminal_connect),
-                onClick = { proGate(viewModel::connect) },
+                onClick = viewModel::connect,
                 modifier = Modifier.padding(horizontal = ScreenMargin),
             )
         }

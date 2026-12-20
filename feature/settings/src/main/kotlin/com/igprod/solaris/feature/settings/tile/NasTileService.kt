@@ -11,7 +11,6 @@ import com.igprod.solaris.core.dsm.NasRepository
 import com.igprod.solaris.core.dsm.attempt
 import com.igprod.solaris.core.model.NasHealth
 import com.igprod.solaris.core.model.NasStatus
-import com.igprod.solaris.core.pro.ProStore
 import com.igprod.solaris.feature.settings.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,8 +20,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 /**
- * The Quick Settings tile (Pro): the NAS this phone uses, its health and CPU, read each time the owner
- * opens the panel. A tap opens the app. On the free plan the tile says it is part of Pro.
+ * The Quick Settings tile: the NAS this phone uses, its health and CPU, read each time the owner
+ * opens the panel. A tap opens the app.
  */
 class NasTileService : TileService() {
 
@@ -32,10 +31,6 @@ class NasTileService : TileService() {
     override fun onStartListening() {
         super.onStartListening()
         val tile = qsTile ?: return
-        if (!ProStore.get(this).unlocked) {
-            show(tile, getString(R.string.tile_label), getString(R.string.tile_pro), Tile.STATE_INACTIVE)
-            return
-        }
         val repository = NasRepository.get(this)
         val name = repository.saved.value?.name
         if (name == null) {

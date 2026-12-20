@@ -42,7 +42,6 @@ import com.igprod.solaris.core.designsystem.theme.SolarisType
 import com.igprod.solaris.core.dsm.MAX_POWER_TASKS
 import com.igprod.solaris.core.model.PowerTask
 import com.igprod.solaris.core.model.clashes
-import com.igprod.solaris.core.pro.rememberProGate
 import com.igprod.solaris.core.designsystem.R as DesignR
 
 /** The editor's index for a time not in the list yet. */
@@ -57,12 +56,11 @@ private val Weekend = setOf(0, 6)
 
 /**
  * Settings > Power schedule, as Control Panel > Hardware & Power lists it: the times the NAS starts and
- * shuts down by itself. The list is free; adding, changing, turning off or removing a time is Pro.
+ * shuts down by itself.
  * Each change saves the whole schedule, as DSM's page does.
  */
 @Composable
 internal fun PowerScheduleSection(tasks: List<PowerTask>, saving: Boolean, onSave: (List<PowerTask>) -> Unit) {
-    val proGate = rememberProGate()
     var picked by rememberSaveable { mutableStateOf<Int?>(null) }
     var editing by rememberSaveable { mutableStateOf<Int?>(null) }
 
@@ -83,7 +81,7 @@ internal fun PowerScheduleSection(tasks: List<PowerTask>, saving: Boolean, onSav
                     task,
                     saving,
                     onClick = { picked = index },
-                    onToggle = { on -> proGate { onSave(tasks.replaced(index, task.copy(enabled = on))) } },
+                    onToggle = { on -> onSave(tasks.replaced(index, task.copy(enabled = on))) },
                 )
             }
         }
@@ -92,7 +90,7 @@ internal fun PowerScheduleSection(tasks: List<PowerTask>, saving: Boolean, onSav
         Spacer(Modifier.height(10.dp))
         FlatGlassButton(
             stringResource(R.string.schedule_add),
-            onClick = { if (!saving) proGate { editing = NEW_TASK } },
+            onClick = { if (!saving) editing = NEW_TASK },
             modifier = Modifier.padding(horizontal = 10.5.dp),
         )
     }
@@ -103,9 +101,9 @@ internal fun PowerScheduleSection(tasks: List<PowerTask>, saving: Boolean, onSav
             title = timeTitle(task),
             subtitle = daysText(task.days),
             actions = listOf(
-                SheetAction(stringResource(R.string.schedule_change), pro = !proGate.unlocked) { proGate { editing = index } },
-                SheetAction(stringResource(R.string.schedule_remove), danger = true, pro = !proGate.unlocked) {
-                    proGate { onSave(tasks.filterIndexed { i, _ -> i != index }) }
+                SheetAction(stringResource(R.string.schedule_change)) { editing = index },
+                SheetAction(stringResource(R.string.schedule_remove), danger = true) {
+                    onSave(tasks.filterIndexed { i, _ -> i != index })
                 },
             ),
             onDismiss = { picked = null },

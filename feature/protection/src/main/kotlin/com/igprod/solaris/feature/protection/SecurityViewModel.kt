@@ -262,7 +262,7 @@ class SecurityViewModel(private val repository: NasRepository) : ViewModel() {
         viewModelScope.launch { readProtection() }
     }
 
-    /** Saves Account Protection's switch and rules (Pro). */
+    /** Saves Account Protection's switch and rules. */
     fun saveAccountProtection(protection: AccountProtection) =
         work(ACCOUNTS_KEY, R.string.security_accounts_saved, R.string.security_accounts_failed, "") { it.saveAccountProtection(protection) }
 
@@ -324,7 +324,7 @@ class SecurityViewModel(private val repository: NasRepository) : ViewModel() {
         state.update { it.copy(certificates = result.getOrNull() ?: it.certificates, certificatesFailure = result.exceptionOrNull()?.failure()) }
     }
 
-    /** Asks Let's Encrypt for a certificate of [domain] and [aliases] (Pro). It takes up to a few minutes. */
+    /** Asks Let's Encrypt for a certificate of [domain] and [aliases]. It takes up to a few minutes. */
     fun createLetsEncrypt(domain: String, aliases: List<String>, email: String, description: String, asDefault: Boolean) = work(
         NEW_CERTIFICATE_KEY,
         R.string.certificates_created,
@@ -332,7 +332,7 @@ class SecurityViewModel(private val repository: NasRepository) : ViewModel() {
         domain.trim(),
     ) { it.createLetsEncrypt(domain, aliases, email, description, asDefault) }
 
-    /** Renews [certificate] now (Pro). */
+    /** Renews [certificate] now. */
     fun renew(certificate: NasCertificate) = work(
         certificateKey(certificate.id),
         R.string.certificates_renewed,
@@ -340,7 +340,7 @@ class SecurityViewModel(private val repository: NasRepository) : ViewModel() {
         certificate.commonName,
     ) { it.renewCertificate(certificate) }
 
-    /** Makes [certificate] the default one (Pro). DSM restarts its web server. */
+    /** Makes [certificate] the default one. DSM restarts its web server. */
     fun makeDefault(certificate: NasCertificate) = work(
         certificateKey(certificate.id),
         R.string.certificates_default_done,
@@ -348,7 +348,7 @@ class SecurityViewModel(private val repository: NasRepository) : ViewModel() {
         certificate.commonName,
     ) { it.saveCertificate(certificate.id, certificate.description, asDefault = true) }
 
-    /** Changes the description of [certificate] (Pro). */
+    /** Changes the description of [certificate]. */
     fun describe(certificate: NasCertificate, description: String) = work(
         certificateKey(certificate.id),
         R.string.certificates_described,
@@ -356,7 +356,7 @@ class SecurityViewModel(private val repository: NasRepository) : ViewModel() {
         certificate.commonName,
     ) { it.saveCertificate(certificate.id, description.trim(), asDefault = false) }
 
-    /** Deletes [certificate] (Pro). */
+    /** Deletes [certificate]. */
     fun deleteCertificate(certificate: NasCertificate) = work(
         certificateKey(certificate.id),
         R.string.certificates_deleted,
@@ -364,7 +364,7 @@ class SecurityViewModel(private val repository: NasRepository) : ViewModel() {
         certificate.commonName,
     ) { it.deleteCertificate(certificate.id) }
 
-    /** Gives [service] the certificate [to] in place of [from] (Pro). DSM may restart its web server. */
+    /** Gives [service] the certificate [to] in place of [from]. DSM may restart its web server. */
     fun assign(service: CertificateService, from: NasCertificate, to: NasCertificate) = work(
         certificateKey(to.id),
         R.string.certificates_assigned,
@@ -393,11 +393,11 @@ class SecurityViewModel(private val repository: NasRepository) : ViewModel() {
     fun unblock(address: BlockedAddress) =
         work(ipKey(address.ip), R.string.security_unblocked, R.string.security_unblock_failed, address.ip) { it.unblock(address.ip) }
 
-    /** Saves Auto Block's [rule] (Pro). */
+    /** Saves Auto Block's [rule]. */
     fun saveRule(rule: AutoBlock) =
         work(RULE_KEY, R.string.security_rule_saved, R.string.security_rule_failed, "") { it.saveAutoBlock(rule) }
 
-    /** Puts [ip] on the allow list, or on the block list for [days] days (0: until removed) (Pro). */
+    /** Puts [ip] on the allow list, or on the block list for [days] days (0: until removed). */
     fun addAddress(ip: String, allow: Boolean, days: Int) = work(
         ipKey(ip.trim()),
         if (allow) R.string.security_added_allowed else R.string.security_added_blocked,
@@ -405,7 +405,7 @@ class SecurityViewModel(private val repository: NasRepository) : ViewModel() {
         ip.trim(),
     ) { it.addAutoBlockRule(ip, allow, days) }
 
-    /** Takes [address] off the allow list (Pro). */
+    /** Takes [address] off the allow list. */
     fun disallow(address: BlockedAddress) =
         work(ipKey(address.ip), R.string.security_disallowed, R.string.security_disallow_failed, address.ip) { it.disallow(address.ip) }
 

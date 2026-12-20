@@ -77,7 +77,7 @@ private const val SHORT_SERVICE = 4
 
 /**
  * Control Panel > Shared Folder: every shared folder, each opening its actions; the page's + button
- * makes a new one. Free, like users (docs/PRO.md).
+ * makes a new one.
  */
 @Composable
 internal fun Shares(state: StorageUiState, onOpen: (NasShare) -> Unit) {

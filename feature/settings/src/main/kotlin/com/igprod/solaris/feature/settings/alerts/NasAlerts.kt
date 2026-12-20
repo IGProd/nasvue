@@ -26,13 +26,12 @@ import com.igprod.solaris.core.model.LogLevel
 import com.igprod.solaris.core.model.NasHealth
 import com.igprod.solaris.core.model.NasNotification
 import com.igprod.solaris.core.model.NasStorage
-import com.igprod.solaris.core.pro.ProStore
 import com.igprod.solaris.feature.settings.R
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /**
- * Phone alerts (Pro): every 15 minutes, Android's shortest period, WorkManager reads the NAS this phone
+ * Phone alerts: every 15 minutes, Android's shortest period, WorkManager reads the NAS this phone
  * uses and shows what is new as phone notifications: DSM's own notifications (a failed backup, a
  * degraded volume, an update) and storage that needs attention. Off until the owner turns it on in
  * Settings; it then runs after a restart of the phone too.
@@ -85,7 +84,7 @@ object NasAlerts {
 
     /** One check: what is new on the NAS since the last one becomes phone notifications. */
     internal suspend fun check(context: Context) {
-        if (!enabled(context) || !ProStore.get(context).unlocked || !allowed(context)) return
+        if (!enabled(context) || !allowed(context)) return
         val repository = NasRepository.get(context)
         val saved = repository.saved.value ?: return
         val nas = saved.name

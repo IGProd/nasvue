@@ -1,4 +1,3 @@
-import java.net.InetAddress
 import java.util.Properties
 
 plugins {
@@ -22,8 +21,8 @@ android {
         applicationId = "com.igprod.nasdeck"
         // Each upload to Google Play needs a higher versionCode (1 went to internal testing on 5 Dec 2026; 6, 0.3.3, and
         // 7, 0.3.4, are built from the release/0.3 branch, so this branch goes on at 8).
-        versionCode = 10
-        versionName = "0.4.2"
+        versionCode = 11
+        versionName = "0.4.3"
     }
 
     signingConfigs {
@@ -62,11 +61,6 @@ android {
         all { test ->
             if (screenshots) {
                 test.systemProperty("roborazzi.test.record", "true")
-                // The whole app starts Google Play's billing library, whose logs would go to Google from this computer:
-                // every connection meets a closed proxy instead. Robolectric's Android jars must already be downloaded
-                // (any other module's tests do it).
-                test.systemProperty("socksProxyHost", InetAddress.getLoopbackAddress().hostAddress)
-                test.systemProperty("socksProxyPort", "9")
             } else {
                 // The pictures are the app's only unit tests: without them the task finds none.
                 test.exclude("**/LayoutScreenshots*")
@@ -80,7 +74,6 @@ android {
 dependencies {
     implementation(projects.core.designsystem)
     implementation(projects.core.dsm)
-    implementation(projects.core.pro)
     implementation(projects.feature.home)
     implementation(projects.feature.onboarding)
     implementation(projects.feature.modules)
@@ -98,9 +91,8 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.play.app.update)
     constraints {
-        // Play Billing brings Fragment 1.1.0 (play-services-basement); Activity Result APIs need 1.3.0 or newer.
+        // ConnectBot's terminal view brings Fragment 1.5.4; the app keeps the newer one it has shipped with.
         implementation(libs.androidx.fragment)
     }
 

@@ -16,7 +16,6 @@
     <string name="settings_link_network">Network</string>
     <string name="settings_link_terminal">Terminal and SSH</string>
     <string name="settings_link_notifications">Notifications</string>
-    <string name="settings_link_pro">Nasvue Pro</string>
 
     <string name="settings_section_files">File services</string>
     <string name="settings_smb">SMB</string>
@@ -186,7 +185,7 @@
 
     <string name="settings_section_alerts">Phone alerts</string>
     <string name="settings_alerts">Alerts from the NAS</string>
-    <string name="settings_alerts_body">Nasvue Pro. Every 15 minutes the phone reads the NAS and shows what is new: DSM\'s notifications, and storage that needs attention. Android may wait longer when the phone sleeps.</string>
+    <string name="settings_alerts_body">Every 15 minutes the phone reads the NAS and shows what is new: DSM\'s notifications, and storage that needs attention. Android may wait longer when the phone sleeps.</string>
     <string name="settings_alerts_denied">Android blocks notifications from Nasvue. Allow them in the phone\'s settings to get alerts.</string>
     <string name="alerts_channel_alerts">NAS problems</string>
     <string name="alerts_channel_alerts_body">Storage that needs attention, and DSM\'s warnings and errors.</string>
@@ -221,7 +220,6 @@
     <string name="time_serve_body">Other devices on the network can set their clocks from the NAS (NTP).</string>
 
     <string name="tile_label">Nasvue</string>
-    <string name="tile_pro">Part of Nasvue Pro</string>
     <string name="tile_no_nas">No NAS yet</string>
     <string name="tile_reading">Reading…</string>
     <string name="tile_offline">Not answering</string>
@@ -232,7 +230,6 @@
 
     <string name="widget_label">Nasvue status</string>
     <string name="widget_description">Health, CPU, memory and storage of the NAS in use.</string>
-    <string name="widget_pro">Part of Nasvue Pro. Open Nasvue to unlock it.</string>
     <string name="widget_no_nas">No NAS yet. Open Nasvue to add one.</string>
     <string name="widget_cpu">CPU</string>
     <string name="widget_memory">Memory</string>
@@ -279,7 +276,7 @@
     <string name="schedule_save">Save</string>
     <string name="schedule_saved">Power schedule saved.</string>
     <string name="schedule_not_saved">The power schedule was not saved.</string>
-    <!-- Photo backup (Nasvue Pro): the camera folder of the phone to a folder of the NAS in use. -->
+    <!-- Photo backup: the camera folder of the phone to a folder of the NAS in use. -->
     <string name="settings_section_backup">Photo backup</string>
     <string name="settings_backup">Back up photos</string>
     <string name="settings_backup_body">The photos of the phone\'s camera go to a folder of the NAS, every 6 hours.</string>

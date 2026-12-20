@@ -12,12 +12,6 @@
     <string name="module_tasks">Tasks</string>
     <string name="module_logs">Logs</string>
     <string name="module_terminal">Terminal</string>
-    <string name="modules_pro_title">Unlock Pro Features</string>
-    <plurals name="modules_pro_trial_title">
-        <item quantity="one">Pro trial: %d day left</item>
-        <item quantity="other">Pro trial: %d days left</item>
-    </plurals>
-    <string name="modules_pro_body">Advanced tools, automation &amp; more</string>
 
     <!-- List or grid, the switch next to search; and the line under each name in the list. -->
     <string name="modules_view_list">List view</string>

@@ -19,7 +19,6 @@ android {
 dependencies {
     implementation(projects.core.model)
     implementation(projects.core.dsm)
-    implementation(projects.core.pro)
 
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)

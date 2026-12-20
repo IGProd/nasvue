@@ -36,7 +36,7 @@ data class HistoryUiState(
     val failure: Failure? = null,
 )
 
-/** History charts of the Monitor tabs (Nasvue Pro): DSM's usage history, each span read once per visit. */
+/** History charts of the Monitor tabs: DSM's usage history, each span read once per visit. */
 class HistoryViewModel(private val repository: NasRepository) : ViewModel() {
     private val state = MutableStateFlow(HistoryUiState())
     val uiState: StateFlow<HistoryUiState> = state.asStateFlow()

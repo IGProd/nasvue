@@ -67,7 +67,6 @@ import com.igprod.solaris.core.model.NasUser
 import com.igprod.solaris.core.model.ShareGrant
 import com.igprod.solaris.core.model.ShareRight
 import com.igprod.solaris.core.designsystem.R as DesignR
-import com.igprod.solaris.core.pro.rememberProGate
 
 /** Accounts DSM ships with: they can be disabled, not deleted. */
 private val BuiltInUsers = setOf("admin", "guest")
@@ -113,8 +112,6 @@ internal fun UsersScreen(
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var ask by remember { mutableStateOf<PeopleAsk?>(null) }
     var choosing by remember { mutableStateOf<ShareGrant?>(null) }
-    // Share permissions are Nasvue Pro (docs/PRO.md).
-    val proGate = rememberProGate()
     val detail = state.detail
     // The password rules' page, over the lists.
     var rulesShown by rememberSaveable { mutableStateOf(false) }
@@ -170,8 +167,8 @@ internal fun UsersScreen(
                     detail,
                     onAsk = { ask = it },
                     onLink = viewModel::link,
-                    rights = GrantChoice(choosing?.share, onOpen = { grant -> proGate { choosing = grant } }, onClose = { choosing = null }, onGrant = viewModel::grant),
-                    onQuota = { quota -> proGate { ask = PeopleAsk.Quota(detail.name, quota) } },
+                    rights = GrantChoice(choosing?.share, onOpen = { grant -> choosing = grant }, onClose = { choosing = null }, onGrant = viewModel::grant),
+                    onQuota = { quota -> ask = PeopleAsk.Quota(detail.name, quota) },
                 )
                 detail != null -> UserDetail(
                     state,
@@ -179,9 +176,8 @@ internal fun UsersScreen(
                     onAsk = { ask = it },
                     onEnable = { viewModel.saveUser(it.copy(disabled = false)) },
                     onLink = viewModel::link,
-                    rights = GrantChoice(choosing?.share, onOpen = { grant -> proGate { choosing = grant } }, onClose = { choosing = null }, onGrant = viewModel::grant),
-                    // Quotas are Nasvue Pro, as share permissions are (docs/PRO.md); reading them stays free.
-                    onQuota = { quota -> proGate { ask = PeopleAsk.Quota(detail.name, quota) } },
+                    rights = GrantChoice(choosing?.share, onOpen = { grant -> choosing = grant }, onClose = { choosing = null }, onGrant = viewModel::grant),
+                    onQuota = { quota -> ask = PeopleAsk.Quota(detail.name, quota) },
                 )
                 else -> {
                     SolarisChipTabs(

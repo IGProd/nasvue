@@ -62,7 +62,6 @@ import com.igprod.solaris.core.model.ScheduledTask
 import com.igprod.solaris.core.model.TaskEnd
 import com.igprod.solaris.core.model.TaskRun
 import com.igprod.solaris.core.designsystem.R as DesignR
-import com.igprod.solaris.core.pro.rememberProGate
 
 @Composable
 fun TasksRoute(
@@ -92,8 +91,6 @@ internal fun TasksScreen(
     val detail = state.detail
     val task = detail?.let { shown -> state.tasks.firstOrNull { it.key == shown.key } }
     val editor = state.editor
-    // Run now stays free; a new task and changes to one are Nasvue Pro (docs/PRO.md).
-    val proGate = rememberProGate()
     BackHandler(enabled = detail != null && editor == null) { viewModel.close() }
     BackHandler(enabled = editor != null) { viewModel.closeEditor() }
     if (editor != null) {
@@ -115,7 +112,7 @@ internal fun TasksScreen(
             floating = {
                 if (detail == null && (state.tasks.isNotEmpty() || (!state.loading && state.failure == null))) {
                     SolarisFab(
-                        onClick = { proGate(viewModel::newTask) },
+                        onClick = viewModel::newTask,
                         label = stringResource(R.string.tasks_new),
                         modifier = Modifier.align(Alignment.BottomEnd).offset(x = -(53.8.dp - 32.dp), y = -(119.dp - 32.dp)),
                     )
@@ -129,7 +126,7 @@ internal fun TasksScreen(
                     detail,
                     busy = task.key in state.working,
                     onRun = { running = task },
-                    onEdit = { proGate { viewModel.editTask(task) } },
+                    onEdit = { viewModel.editTask(task) },
                     onEnable = { viewModel.enable(task, it) },
                     onDelete = { deleting = task },
                     onOutput = { viewModel.output(task, it) },

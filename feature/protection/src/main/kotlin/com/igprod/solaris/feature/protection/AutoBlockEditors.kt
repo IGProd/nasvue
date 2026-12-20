@@ -26,7 +26,7 @@ import com.igprod.solaris.core.designsystem.R as DesignR
 private const val MAX_DIGITS = 5
 
 /**
- * Auto Block's rule (Pro): on or off, how many failed sign-ins within how many minutes block an
+ * Auto Block's rule: on or off, how many failed sign-ins within how many minutes block an
  * address, and whether a block ends by itself after some days. DSM's Security page, Protection tab.
  */
 @Composable
@@ -88,7 +88,7 @@ internal fun AutoBlockRuleDialog(rule: AutoBlock, busy: Boolean, onSave: (AutoBl
 }
 
 /**
- * Adds an address (Pro) to the allow list ([allow]: Auto Block never blocks it) or to the block list,
+ * Adds an address to the allow list ([allow]: Auto Block never blocks it) or to the block list,
  * for some days or until it is removed. Blocking the phone's own address would cut it off: the dialog says so.
  */
 @Composable
@@ -133,7 +133,7 @@ internal fun AddAddressDialog(allow: Boolean, busy: Boolean, onAdd: (ip: String,
 }
 
 /**
- * Account Protection (Pro): on or off, and for untrusted and for trusted clients how many failed sign-ins within
+ * Account Protection: on or off, and for untrusted and for trusted clients how many failed sign-ins within
  * how many minutes lock a client out, and for how many minutes. DSM's Security page, Account tab.
  */
 @Composable

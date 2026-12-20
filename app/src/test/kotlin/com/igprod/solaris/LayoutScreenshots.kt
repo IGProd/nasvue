@@ -7,9 +7,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performSemanticsAction
-import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.igprod.solaris.core.designsystem.component.SolarisBackground
 import com.igprod.solaris.core.designsystem.theme.DarkPalette
 import com.igprod.solaris.core.designsystem.theme.LightPalette
@@ -163,43 +161,4 @@ class LayoutScreenshots {
     @Test
     @Config(qualifiers = "w1280dp-h800dp-night-xhdpi")
     fun tabletLandscapeDark() = shoot("tablet-landscape-dark", dark = true)
-
-    /** The Pro page, opened from the banner at the end of Modules (no Google Play here: the free plan). */
-    private fun proPage(dark: Boolean) {
-        val look = if (dark) "phone-dark" else "phone"
-        shoot(look, dark)
-        tapAndShoot(compose.activity.getString(DesignR.string.nav_modules), "$look-modules")
-        tapAndShoot("Unlock Pro Features", "$look-pro")
-    }
-
-    @Test
-    @Config(qualifiers = "w411dp-h891dp-xxhdpi")
-    fun proLight() = proPage(dark = false)
-
-    @Test
-    @Config(qualifiers = "w411dp-h891dp-night-xxhdpi")
-    fun proDark() = proPage(dark = true)
-
-    /** The required update over Home. A dialog has its own window, so the picture is of the whole screen. */
-    @OptIn(ExperimentalRoborazziApi::class)
-    private fun update(name: String, dark: Boolean, failed: Boolean) {
-        SolarisColors.palette = if (dark) DarkPalette else LightPalette
-        compose.mainClock.autoAdvance = false
-        compose.setContent {
-            SolarisTheme {
-                Dashboard(nas, onSignIn = {}, onAccounts = {})
-                UpdateDialog(failed, onUpdate = {})
-            }
-        }
-        compose.mainClock.advanceTimeBy(3_000)
-        captureScreenRoboImage("build/outputs/roborazzi/$name.png")
-    }
-
-    @Test
-    @Config(qualifiers = "w411dp-h891dp-xxhdpi")
-    fun updateLight() = update("dialog-update", dark = false, failed = false)
-
-    @Test
-    @Config(qualifiers = "w411dp-h891dp-night-xxhdpi")
-    fun updateDarkFailed() = update("dialog-update-dark-failed", dark = true, failed = true)
 }

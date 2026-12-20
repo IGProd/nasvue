@@ -16,7 +16,6 @@ import com.igprod.solaris.core.dsm.SavedNas
 import com.igprod.solaris.core.dsm.attempt
 import com.igprod.solaris.core.model.NasHealth
 import com.igprod.solaris.core.model.NasStatus
-import com.igprod.solaris.core.pro.ProStore
 import com.igprod.solaris.feature.settings.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,11 +27,11 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Date
 
 /**
- * The home-screen widget (Pro): health, CPU, memory and storage of the NAS in use.
+ * The home-screen widget: health, CPU, memory and storage of the NAS in use.
  *
  * It draws the values read last at once, then asks the NAS: when Android updates widgets (every 30 minutes,
  * the shortest period Android allows), when its refresh button is tapped, and when the app goes to the
- * background ([refreshNow]). A tap anywhere else opens the app. On the free plan it says it is part of Pro.
+ * background ([refreshNow]). A tap anywhere else opens the app.
  *
  * No WorkManager here: work enqueued from a widget update makes WorkManager switch its receivers on and off,
  * and Android answers that with another widget update, in a loop.
@@ -91,12 +90,8 @@ class NasWidget : AppWidgetProvider() {
             }
         }
 
-        /** Draws the free plan, the missing NAS or the last values at once. Returns the NAS to ask, if any. */
+        /** Draws the missing NAS or the last values at once. Returns the NAS to ask, if any. */
         private fun drawNow(context: Context): SavedNas? {
-            if (!ProStore.get(context).unlocked) {
-                draw(context, message(context, R.string.widget_pro))
-                return null
-            }
             val nas = NasRepository.get(context).saved.value
             if (nas == null) {
                 draw(context, message(context, R.string.widget_no_nas))

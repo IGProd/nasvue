@@ -86,7 +86,6 @@ import com.igprod.solaris.core.model.NetInterface
 import com.igprod.solaris.core.model.VpnConnection
 import com.igprod.solaris.core.model.VpnKind
 import com.igprod.solaris.core.model.VpnProtocol
-import com.igprod.solaris.core.pro.rememberProGate
 import com.igprod.solaris.core.designsystem.R as DesignR
 
 /** The lists behind the rows of the page; the other rows open DSM, where their settings are changed. */
@@ -180,8 +179,6 @@ internal fun NetworkScreen(
         return
     }
     val network = state.network
-    // The firewall editor is Nasvue Pro (docs/PRO.md); the switch and the profiles stay free.
-    val proGate = rememberProGate()
     val menu = listOf(
         MenuChoice(stringResource(R.string.network_refresh)) { viewModel.load() },
     )
@@ -210,7 +207,7 @@ internal fun NetworkScreen(
                     // A section's list grows from the round + button, where Users and Files keep theirs.
                     val add: Pair<Int, () -> Unit>? = when (shown) {
                         NetworkSection.Proxy -> state.proxyRules?.let { R.string.network_proxy_add to { viewModel.openProxyEditor(null) } }
-                        NetworkSection.Firewall -> R.string.network_firewall_new_profile to { proGate { viewModel.openFirewallEditor(null) } }
+                        NetworkSection.Firewall -> R.string.network_firewall_new_profile to { viewModel.openFirewallEditor(null) }
                         NetworkSection.Ddns -> network.ddns?.let { R.string.network_ddns_add to { viewModel.openDdnsEditor(null) } }
                         else -> null
                     }
@@ -250,7 +247,7 @@ internal fun NetworkScreen(
                                 working = state.working,
                                 onSwitch = { switching = it },
                                 onProfile = { applyingProfile = it },
-                                onEdit = { name -> proGate { viewModel.openFirewallEditor(name) } },
+                                onEdit = { name -> viewModel.openFirewallEditor(name) },
                             )
                         }
                         NetworkSection.Ddns -> Ddns(

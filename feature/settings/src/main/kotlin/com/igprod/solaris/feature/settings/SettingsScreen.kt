@@ -67,14 +67,13 @@ import com.igprod.solaris.core.model.DsmUpdateRestart
 import com.igprod.solaris.core.model.DsmUpdateStage
 import com.igprod.solaris.core.model.PowerTask
 import com.igprod.solaris.core.designsystem.R as DesignR
-import com.igprod.solaris.core.pro.rememberProGate
 import com.igprod.solaris.feature.settings.backup.PhotoBackupSection
 import java.io.OutputStream
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
 /** Screens the settings list leads to. */
-enum class SettingsLink { Personal, Notifications, Network, Security, Users, Terminal, Pro }
+enum class SettingsLink { Personal, Notifications, Network, Security, Users, Terminal }
 
 @Composable
 fun SettingsRoute(
@@ -163,7 +162,6 @@ internal fun SettingsScreen(
     var signingOut by remember { mutableStateOf(false) }
     var confirming by remember { mutableStateOf<Pair<SwitchSetting, Boolean>?>(null) }
     var power by remember { mutableStateOf<PowerAction?>(null) }
-    val proGate = rememberProGate()
     val activity = LocalActivity.current
     val context = LocalContext.current
     val reportTitle = stringResource(R.string.report_subject)
@@ -204,9 +202,7 @@ internal fun SettingsScreen(
                     RowDivider()
                     LinkRow(stringResource(R.string.settings_link_notifications)) { onOpen(SettingsLink.Notifications) }
                     RowDivider()
-                    LinkRow(stringResource(R.string.settings_report), enabled = !state.reporting) { proGate(onReport) }
-                    RowDivider()
-                    LinkRow(stringResource(R.string.settings_link_pro)) { onOpen(SettingsLink.Pro) }
+                    LinkRow(stringResource(R.string.settings_report), enabled = !state.reporting, onClick = onReport)
                     RowDivider()
                     LinkRow(stringResource(R.string.settings_sign_out), danger = true) { signingOut = true }
                 }
@@ -288,7 +284,7 @@ internal fun SettingsScreen(
                         RowDivider()
                     }
                     // Waking works while the NAS is off, so this row shows even when DSM does not answer.
-                    LinkRow(stringResource(R.string.settings_wake), onClick = { proGate(onWake) })
+                    LinkRow(stringResource(R.string.settings_wake), onClick = onWake)
                     RowDivider()
                     if (state.needsRestart) {
                         Text(

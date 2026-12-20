@@ -20,7 +20,6 @@ import com.igprod.solaris.core.designsystem.component.SolarisField
 import com.igprod.solaris.core.designsystem.component.ToggleRow
 import com.igprod.solaris.core.designsystem.component.failureText
 import com.igprod.solaris.core.model.NasCertificate
-import com.igprod.solaris.core.pro.ProGate
 import java.text.DateFormat
 import java.util.Date
 import com.igprod.solaris.core.designsystem.R as DesignR
@@ -41,7 +40,7 @@ internal sealed interface CertificateAsk {
 
 /**
  * The NAS's certificates, the default one first (Control Panel > Security > Certificate). Each opens its
- * actions; the page's + button asks Let's Encrypt for a new one. Every change is Pro.
+ * actions; the page's + button asks Let's Encrypt for a new one.
  */
 @Composable
 internal fun Certificates(state: SecurityUiState, onOpen: (NasCertificate) -> Unit) {
@@ -88,22 +87,21 @@ internal fun Certificates(state: SecurityUiState, onOpen: (NasCertificate) -> Un
     }
 }
 
-/** The actions of one certificate; each change goes through [proGate] and then asks [onAsk]. */
+/** The actions of one certificate; each change asks [onAsk]. */
 @Composable
-internal fun CertificateSheet(certificate: NasCertificate, others: List<NasCertificate>, proGate: ProGate, onAsk: (CertificateAsk) -> Unit, onDismiss: () -> Unit) {
-    val pro = !proGate.unlocked
-    val ask = { next: CertificateAsk -> { proGate { onAsk(next) } } }
+internal fun CertificateSheet(certificate: NasCertificate, others: List<NasCertificate>, onAsk: (CertificateAsk) -> Unit, onDismiss: () -> Unit) {
+    val ask = { next: CertificateAsk -> { onAsk(next) } }
     ActionSheet(
         title = certificate.commonName.ifEmpty { certificate.description },
         subtitle = certificate.description.ifEmpty { null },
         actions = buildList {
-            if (certificate.canRenew) add(SheetAction(stringResource(R.string.certificates_renew), pro = pro, onClick = ask(CertificateAsk.Renew(certificate))))
-            if (!certificate.isDefault) add(SheetAction(stringResource(R.string.certificates_make_default), pro = pro, onClick = ask(CertificateAsk.MakeDefault(certificate))))
-            add(SheetAction(stringResource(R.string.certificates_describe), pro = pro, onClick = ask(CertificateAsk.Describe(certificate))))
+            if (certificate.canRenew) add(SheetAction(stringResource(R.string.certificates_renew), onClick = ask(CertificateAsk.Renew(certificate))))
+            if (!certificate.isDefault) add(SheetAction(stringResource(R.string.certificates_make_default), onClick = ask(CertificateAsk.MakeDefault(certificate))))
+            add(SheetAction(stringResource(R.string.certificates_describe), onClick = ask(CertificateAsk.Describe(certificate))))
             if (others.any { it.services.isNotEmpty() }) {
-                add(SheetAction(stringResource(R.string.certificates_assign), pro = pro, onClick = ask(CertificateAsk.Assign(certificate))))
+                add(SheetAction(stringResource(R.string.certificates_assign), onClick = ask(CertificateAsk.Assign(certificate))))
             }
-            if (!certificate.isDefault) add(SheetAction(stringResource(R.string.certificates_delete), danger = true, pro = pro, onClick = ask(CertificateAsk.Delete(certificate))))
+            if (!certificate.isDefault) add(SheetAction(stringResource(R.string.certificates_delete), danger = true, onClick = ask(CertificateAsk.Delete(certificate))))
         },
         onDismiss = onDismiss,
     )

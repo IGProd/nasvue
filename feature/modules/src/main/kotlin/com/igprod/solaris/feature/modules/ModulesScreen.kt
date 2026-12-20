@@ -90,9 +90,6 @@ import com.igprod.solaris.core.dsm.has
 import com.igprod.solaris.core.model.NasPackage
 import com.igprod.solaris.core.model.PackageState
 import com.igprod.solaris.core.designsystem.R as DesignR
-import com.igprod.solaris.core.pro.Plan
-import com.igprod.solaris.core.pro.ProStore
-import com.igprod.solaris.core.pro.rememberProGate
 
 /**
  * The functions of DSM itself in the Modules hub, in reading order; the packages the NAS has installed
@@ -142,7 +139,6 @@ private val TileRows = listOf(
     TileRow(109.dp, 45.dp, 93.5.dp),
     TileRow(112.dp, 46.dp, 96.75.dp),
 )
-private val BannerGap = 19.dp
 private val BannerHeight = 76.5.dp
 
 /** The art files keep a thin clear margin (4 % a side), so their box is the visible icon plus that. */
@@ -153,7 +149,6 @@ fun ModulesRoute(
     contentPadding: PaddingValues,
     onOpen: (NasModule) -> Unit,
     onOpenApp: (NasPackage) -> Unit,
-    onPro: () -> Unit,
     modifier: Modifier = Modifier,
     onSearch: () -> Unit = {},
     opensInApp: (NasPackage) -> Boolean = { false },
@@ -177,7 +172,6 @@ fun ModulesRoute(
             prefs.edit { putString(KEY_LAYOUT, chosen.name) }
         },
         onOpen = onOpen,
-        onPro = onPro,
         onSearch = onSearch,
         modifier = modifier,
     )
@@ -191,7 +185,6 @@ internal fun ModulesScreen(
     layout: ModulesLayout,
     onLayout: (ModulesLayout) -> Unit,
     onOpen: (NasModule) -> Unit,
-    onPro: () -> Unit,
     onSearch: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -264,11 +257,6 @@ internal fun ModulesScreen(
                     else -> Items(installed, shown)
                 }
             }
-        }
-        if (!rememberProGate().owned) {
-            val pro by ProStore.get(LocalContext.current).state.collectAsStateWithLifecycle()
-            Spacer(Modifier.height(BannerGap))
-            ProBanner(onPro, trialDays = if (pro.plan == Plan.Trial) pro.trialDays else 0, Modifier.padding(horizontal = GridMargin))
         }
     }
 }
@@ -520,52 +508,3 @@ private fun Modifier.centreY(y: Dp): Modifier = layout { measurable, constraints
     }
 }
 
-/** The way to the Pro page; during the free trial ([trialDays] left) its title counts the days. */
-@Composable
-private fun ProBanner(onClick: () -> Unit, trialDays: Int, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(24.dp)
-    GlassSurface(
-        modifier.fillMaxWidth().height(BannerHeight),
-        shape = shape,
-        fill = Brush.horizontalGradient(
-            0f to themed(Color(0xFFFDD58C), Color(0xFF4A3520)),
-            0.3f to themed(Color(0xFFFDEBD6), Color(0xFF272A2F)),
-            0.62f to themed(Color(0xFFFDE6DE), Color(0xFF23262A)),
-            1f to themed(Color(0xFFFDD5C4), Color(0xFF3A2620)),
-        ),
-        shadowRadius = 14.dp,
-        shadowOffset = 6.dp,
-        shadowAlpha = 0.28f,
-    ) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .clickable(onClick = onClick, role = Role.Button),
-        ) {
-            // Warm light behind the crown.
-            Box(
-                Modifier
-                    .centreAt(48.5.dp, 38.dp)
-                    .height(90.dp)
-                    .fillMaxWidth(0.3f)
-                    .background(Brush.radialGradient(listOf(Color(0x66FFD36A), Color(0x00FFD36A)))),
-            )
-            ArtIcon(DesignR.drawable.sol_ic_crown, size = (68f * ArtMargin).dp, height = (66f * ArtMargin).dp, modifier = Modifier.centreAt(48.5.dp, 38.dp))
-            Text(
-                if (trialDays > 0) pluralStringResource(R.plurals.modules_pro_trial_title, trialDays, trialDays) else stringResource(R.string.modules_pro_title),
-                style = SolarisType.BannerTitle,
-                color = SolarisColors.Ink,
-                maxLines = 1,
-                modifier = Modifier.padding(end = 36.dp).placeBaseline(x = 90.dp, baseline = 34.5.dp),
-            )
-            Text(
-                stringResource(R.string.modules_pro_body),
-                style = SolarisType.BannerBody,
-                color = SolarisColors.InkSecondary,
-                maxLines = 1,
-                modifier = Modifier.padding(end = 36.dp).placeBaseline(x = 88.dp, baseline = 56.dp),
-            )
-            RowChevron(Modifier.align(Alignment.CenterEnd).padding(end = 19.25.dp - 4.75.dp))
-        }
-    }
-}

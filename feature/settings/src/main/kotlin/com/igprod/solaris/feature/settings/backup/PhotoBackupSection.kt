@@ -23,17 +23,15 @@ import com.igprod.solaris.core.designsystem.component.SolarisField
 import com.igprod.solaris.core.designsystem.component.ToggleRow
 import com.igprod.solaris.core.designsystem.component.ValueRow
 import com.igprod.solaris.core.dsm.NasRepository
-import com.igprod.solaris.core.pro.rememberProGate
 import com.igprod.solaris.feature.settings.R
 import com.igprod.solaris.core.designsystem.R as DesignR
 
-/** Settings > Photo backup (Nasvue Pro): the camera folder of the phone to a folder of the NAS in use. */
+/** Settings > Photo backup: the camera folder of the phone to a folder of the NAS in use. */
 @Composable
 internal fun PhotoBackupSection() {
     val context = LocalContext.current
     val state by PhotoBackup.state(context).collectAsStateWithLifecycle()
     val saved by remember { NasRepository.get(context).saved }.collectAsStateWithLifecycle()
-    val proGate = rememberProGate()
     var askScope by remember { mutableStateOf(false) }
     var editFolder by remember { mutableStateOf(false) }
     // After Android's answer: on with photos readable, else the row says what is missing.
@@ -48,20 +46,20 @@ internal fun PhotoBackupSection() {
         Column {
             ToggleRow(
                 stringResource(R.string.settings_backup),
-                checked = state.on && proGate.unlocked,
+                checked = state.on,
                 onCheckedChange = { wanted ->
                     if (!wanted) {
                         PhotoBackup.turnOff(context)
+                    } else if (PhotoBackup.canRead(context, state.videos)) {
+                        askScope = true
                     } else {
-                        proGate {
-                            if (PhotoBackup.canRead(context, state.videos)) askScope = true else permission.launch(PhotoBackup.permissions(state.videos).toTypedArray())
-                        }
+                        permission.launch(PhotoBackup.permissions(state.videos).toTypedArray())
                     }
                 },
                 body = statusText(state, nas.id, nas.name),
                 busy = state.running,
             )
-            if (state.on && proGate.unlocked) {
+            if (state.on) {
                 RowDivider()
                 ValueRow(stringResource(R.string.settings_backup_folder), state.folder, onClick = { editFolder = true })
                 RowDivider()

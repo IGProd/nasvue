@@ -37,7 +37,7 @@ internal sealed interface SnapshotAsk {
 /**
  * Shared Folder > Snapshots of [share], on Btrfs: whether they show in the folder (its "#snapshot" folder, where Files
  * copies a file back from), then each snapshot, newest first, opening its actions. The page's + button takes one.
- * Free, as the folders are (docs/PRO.md). DSM's schedule and retention rules stay in DSM's page.
+ * DSM's schedule and retention rules stay in DSM's page.
  */
 @Composable
 internal fun Snapshots(

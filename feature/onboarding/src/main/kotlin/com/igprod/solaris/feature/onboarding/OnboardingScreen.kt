@@ -120,7 +120,6 @@ import com.igprod.solaris.core.dsm.FoundNas
 import com.igprod.solaris.core.dsm.NasRepository
 import com.igprod.solaris.core.model.NasLook
 import com.igprod.solaris.core.designsystem.R as DesignR
-import com.igprod.solaris.core.pro.rememberProGate
 
 /** Android 17 (API 37): reaching devices on the home network needs this runtime permission. */
 private const val LOCAL_NETWORK_SDK = 37
@@ -181,13 +180,6 @@ fun OnboardingRoute(
         }
     }
     val back = { if (!viewModel.back()) onClose?.invoke() }
-    // The first NAS is free; a second one, and a switch between them, are Nasvue Pro (docs/PRO.md). The demo NAS never
-    // counts, and the Pro it opens stays in it: this gate ignores it, or the demo would add a second NAS for free.
-    val proGate = rememberProGate(inDemo = false)
-    val real = state.saved.filterNot { it.endpoint.isDemo }
-    val another: (() -> Unit) -> Unit = { action -> if (real.isEmpty()) action() else proGate(action) }
-    // Every sign-in that would keep a second NAS asks for Pro, whatever led to it: a new NAS, or the demo changed into one.
-    val secondNas: (() -> Unit) -> Unit = { action -> if (viewModel.addsSecondNas()) proGate(action) else action() }
     // First onboarding: the saved NAS switches the app to the dashboard. Over the dashboard: close.
     LaunchedEffect(state.done, state.switched) { if (state.done || state.switched) onClose?.invoke() }
     BackHandler(enabled = state.step != start || onClose != null, onBack = back)
@@ -232,17 +224,12 @@ fun OnboardingRoute(
                         state = state,
                         onBack = back,
                         onShow = { nas ->
-                            when {
-                                nas.id == state.shownId -> onClose?.invoke()
-                                // From the demo to the one NAS saved is free, as adding it was.
-                                real.size == 1 && !nas.endpoint.isDemo -> viewModel.show(nas)
-                                else -> proGate { viewModel.show(nas) }
-                            }
+                            if (nas.id == state.shownId) onClose?.invoke() else viewModel.show(nas)
                         },
                         onChange = viewModel::change,
                         onRemove = viewModel::askRemove,
-                        onFind = { another { withLocalNetwork(viewModel::findNas) } },
-                        onManual = { another(viewModel::enterManually) },
+                        onFind = { withLocalNetwork(viewModel::findNas) },
+                        onManual = viewModel::enterManually,
                     )
                     Step.Finder -> Finder(
                         state = state,
@@ -257,9 +244,9 @@ fun OnboardingRoute(
                         onBack = back,
                         onEdit = viewModel::edit,
                         onHttps = viewModel::setHttps,
-                        onSignIn = { secondNas { withLocalNetwork(viewModel::signIn) } },
+                        onSignIn = { withLocalNetwork(viewModel::signIn) },
                     )
-                    Step.Otp -> Otp(state = state, onBack = back, onEdit = viewModel::edit, onVerify = { secondNas(viewModel::signIn) })
+                    Step.Otp -> Otp(state = state, onBack = back, onEdit = viewModel::edit, onVerify = viewModel::signIn)
                 }
             }
         }

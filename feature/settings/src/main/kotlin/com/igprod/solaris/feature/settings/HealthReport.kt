@@ -8,7 +8,7 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 /*
- * The health report (Pro): what the dashboard and Storage Manager say, as plain text to paste in a
+ * The health report: what the dashboard and Storage Manager say, as plain text to paste in a
  * forum post or a support case. In English on purpose, the language of Synology's forums and support.
  * It leaves out what identifies the owner's NAS: its name, serial number and addresses.
  */

@@ -22,7 +22,6 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.igprod.solaris.core.dsm.DsmError
 import com.igprod.solaris.core.dsm.NasRepository
-import com.igprod.solaris.core.pro.ProStore
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -66,7 +65,7 @@ data class PhotoBackupState(
 internal data class MediaItem(val id: Long, val uri: Uri, val name: String, val size: Long, val addedSeconds: Long, val takenMillis: Long)
 
 /**
- * Photo backup (Nasvue Pro): the photos, and the videos when chosen, of the phone's camera folder go to a
+ * Photo backup: the photos, and the videos when chosen, of the phone's camera folder go to a
  * folder of the NAS through File Station, one subfolder per month ("2026-12"). WorkManager runs it every
  * 6 hours and on "Back up now", on Wi-Fi only when chosen. The backup remembers the last item sent
  * (date added, then MediaStore id) and goes on from there; a name already in that month's folder counts
@@ -169,7 +168,7 @@ object PhotoBackup {
     /** One run: sends what is new, for up to [RUN_MILLIS]. True when it should run again soon (more to send, or a failure). */
     internal suspend fun run(context: Context, stopped: () -> Boolean): Boolean {
         val state = flow(context).value
-        if (!state.on || !ProStore.get(context).unlocked) return false
+        if (!state.on) return false
         if (!canRead(context, state.videos)) return finish(context, 0, BackupProblem.Permission, again = false)
         val repository = NasRepository.get(context)
         if (repository.saved.value?.id != state.nasId) return finish(context, 0, BackupProblem.OtherNas, again = false)

@@ -56,7 +56,6 @@ import com.igprod.solaris.core.model.LogEntry
 import com.igprod.solaris.core.model.LogKind
 import com.igprod.solaris.core.model.LogLevel
 import com.igprod.solaris.core.designsystem.R as DesignR
-import com.igprod.solaris.core.pro.rememberProGate
 import java.time.LocalDate
 
 /** Which lines of those read show: all, or only warnings or errors. */
@@ -98,9 +97,8 @@ internal fun LogsScreen(
     var searching by rememberSaveable { mutableStateOf(state.keyword.isNotEmpty()) }
     var filter by rememberSaveable { mutableIntStateOf(LevelFilter.All.ordinal) }
     var clearing by rememberSaveable { mutableStateOf(false) }
-    val proGate = rememberProGate()
     val context = LocalContext.current
-    // Export (Nasvue Pro): the owner chooses where the CSV file goes (Downloads, Drive…), then the app writes it.
+    // Export: the owner chooses where the CSV file goes (Downloads, Drive…), then the app writes it.
     val exportFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
         if (uri != null) viewModel.export(context.contentResolver, uri)
     }
@@ -112,19 +110,18 @@ internal fun LogsScreen(
             stringResource(R.string.logs_title),
             onBack = onBack,
             contentPadding = contentPadding,
-            // The log search is Nasvue Pro (docs/PRO.md); closing it never is.
             onSearch = {
                 if (searching) {
                     viewModel.search("")
                     searching = false
                 } else {
-                    proGate { searching = true }
+                    searching = true
                 }
             },
             menu = listOf(
                 MenuChoice(stringResource(R.string.logs_refresh)) { viewModel.load() },
                 MenuChoice(stringResource(R.string.logs_export)) {
-                    proGate { exportFile.launch(logsFileName(state.kind, LocalDate.now())) }
+                    exportFile.launch(logsFileName(state.kind, LocalDate.now()))
                 },
                 MenuChoice(stringResource(R.string.logs_clear)) { clearing = true },
             ),

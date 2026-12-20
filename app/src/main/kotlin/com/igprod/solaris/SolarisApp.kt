@@ -68,8 +68,6 @@ import com.igprod.solaris.core.dsm.SavedNas
 import com.igprod.solaris.core.dsm.attempt
 import com.igprod.solaris.core.dsm.has
 import com.igprod.solaris.core.model.NasPackage
-import com.igprod.solaris.core.pro.ProStore
-import com.igprod.solaris.core.pro.proInDemo
 import com.igprod.solaris.feature.home.HomeRoute
 import com.igprod.solaris.feature.home.QuickAction
 import com.igprod.solaris.feature.modules.ModulesRoute
@@ -85,7 +83,6 @@ import com.igprod.solaris.feature.monitor.NetworkSection
 import com.igprod.solaris.feature.monitor.NotificationsRoute
 import com.igprod.solaris.feature.photos.PhotosRoute
 import com.igprod.solaris.feature.protection.BackupRoute
-import com.igprod.solaris.feature.protection.ProRoute
 import com.igprod.solaris.feature.protection.SecurityRoute
 import com.igprod.solaris.feature.protection.UsersRoute
 import com.igprod.solaris.feature.services.AntivirusRoute
@@ -133,7 +130,6 @@ enum class Screen(val tab: SolarisDestination? = null) {
     Users,
     Security,
     Personal,
-    Pro,
     Search,
     Antivirus,
     Vpn,
@@ -178,16 +174,11 @@ fun SolarisApp() {
     val context = LocalContext.current
     val repository = remember(context) { NasRepository.get(context) }
     val saved by repository.saved.collectAsStateWithLifecycle()
-    // Every Pro feature opens on the demo NAS (core/pro proInDemo).
-    LaunchedEffect(saved) { proInDemo.value = saved?.endpoint?.isDemo == true }
     // After Sign out, the saved NAS waits for its password: nothing of it shows before.
     val signedOut by repository.signedOut.collectAsStateWithLifecycle()
     var cover by rememberSaveable { mutableStateOf<Cover?>(null) }
     // Each opening of the onboarding's pages starts afresh.
     var run by rememberSaveable { mutableIntStateOf(0) }
-    // A Pro action on the onboarding's pages (another NAS) opens the Pro page over the dashboard.
-    val proAsked by remember(context) { ProStore.get(context) }.asked.collectAsStateWithLifecycle()
-    LaunchedEffect(proAsked) { if (proAsked && saved != null) cover = null }
     val nas = saved
     if (nas == null || cover != null || signedOut) {
         val start = when {
@@ -296,16 +287,6 @@ internal fun Dashboard(nas: SavedNas, onSignIn: () -> Unit, onAccounts: () -> Un
         barAsked?.let { place ->
             BarPlaces.answered()
             select(place)
-        }
-    }
-
-    // A Pro action tapped on the free plan opens the Pro page.
-    val pro = ProStore.get(LocalContext.current)
-    val proAsked by pro.asked.collectAsStateWithLifecycle()
-    LaunchedEffect(proAsked) {
-        if (proAsked) {
-            pro.answered()
-            open(Screen.Pro)
         }
     }
 
@@ -468,7 +449,6 @@ private fun ScreenContent(
             padding,
             onOpen = { module -> open(module.screen()) },
             onOpenApp = { item -> item.openWith(open) },
-            onPro = { open(Screen.Pro) },
             onSearch = { open(Screen.Search) },
             opensInApp = { it.screen() != null },
         )
@@ -492,7 +472,6 @@ private fun ScreenContent(
         // Security Advisor's scan is on the page itself; the firewall row opens the Network page, where the firewall is.
         Screen.Security -> SecurityRoute(padding, back, onOpenFirewall = { open(Screen.Network) })
         Screen.Personal -> PersonalRoute(padding, back)
-        Screen.Pro -> ProRoute(padding, back)
         Screen.Search -> SearchRoute(
             padding,
             back,
@@ -544,7 +523,6 @@ private fun SettingsLink.screen(): Screen = when (this) {
     SettingsLink.Security -> Screen.Security
     SettingsLink.Users -> Screen.Users
     SettingsLink.Terminal -> Screen.Terminal
-    SettingsLink.Pro -> Screen.Pro
 }
 
 private fun QuickAction.screen(): Screen = when (this) {

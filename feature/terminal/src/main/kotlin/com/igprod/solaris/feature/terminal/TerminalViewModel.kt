@@ -35,7 +35,7 @@ data class TerminalUiState(
     val demoShell: Boolean = false,
 )
 
-/** The Terminal screen (Nasvue Pro): DSM's SSH service, then a shell in [Shells]. */
+/** The Terminal screen: DSM's SSH service, then a shell in [Shells]. */
 class TerminalViewModel(private val context: Application, private val repository: NasRepository) : ViewModel() {
     private val state = MutableStateFlow(TerminalUiState())
     val uiState: StateFlow<TerminalUiState> = state.asStateFlow()
