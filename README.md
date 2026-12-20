@@ -102,14 +102,15 @@ is `com.igprod.nasdeck`, from the app's name before it became Nasvue.
 
 ## License
 
-Nasvue is released under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
+Nasvue is released under the Apache License 2.0 with the Commons Clause ([LICENSE](LICENSE)).
 
-You can use the app, customize it, build your own version and run it with your own NAS. Home setups, local and hobby
-projects, study, and schools or charities are all fine. You can also share the code and your changes for free, as
-long as you include [LICENSE.md](LICENSE.md).
+You can use Nasvue for whatever you need: change the code, build your own version, and run it at home, at work or in
+a local project. You can share the code and your changes with others for free, as long as you include the
+[LICENSE](LICENSE) file.
 
-You can't sell Nasvue or your build of it, put it in a paid product or service, or use it to run a business. For
-commercial use, write to [nasvue@igprod.net](mailto:nasvue@igprod.net).
+You can't sell it. That covers selling Nasvue or your build of it, and charging for a product or service whose value
+comes mainly from Nasvue, paid hosting or support included. If you want to sell something built on Nasvue, write to
+[nasvue@igprod.net](mailto:nasvue@igprod.net).
 
 This applies to everything in the repository, including the `web/` folder.
 

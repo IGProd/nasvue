@@ -2,7 +2,7 @@
 
 These are the two Cloudflare Workers that went with Nasvue. Neither is needed to build or use the Android app. They
 are kept here for anyone who wants to run their own copy, under the same license as the rest of the repository
-(PolyForm Noncommercial 1.0.0: no commercial use).
+(Apache 2.0 with the Commons Clause: you can use and change them, but not sell them).
 
 | Folder | What it is |
 |---|---|
