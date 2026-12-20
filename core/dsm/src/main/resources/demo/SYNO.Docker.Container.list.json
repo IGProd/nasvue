@@ -1,0 +1,31 @@
+{
+ "containers": [
+  {
+   "name": "nextcloud",
+   "image": "nextcloud:30",
+   "status": "running",
+   "is_package": false
+  },
+  {
+   "name": "jellyfin",
+   "image": "jellyfin/jellyfin:10.10",
+   "status": "running",
+   "is_package": false
+  },
+  {
+   "name": "pihole",
+   "image": "pihole/pihole:2024.07",
+   "status": "running",
+   "is_package": false
+  },
+  {
+   "name": "postgres",
+   "image": "postgres:16",
+   "State": {
+    "Running": false,
+    "Status": "exited"
+   }
+  }
+ ],
+ "total": 4
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget colours, dark: the app's graphite palette (core/designsystem Color.kt). -->
+<resources>
+    <color name="widget_surface_top">#FF1D1F24</color>
+    <color name="widget_surface_bottom">#FF16171B</color>
+    <color name="widget_rim">#FF2A2C32</color>
+    <color name="widget_ink">#FFF5F5F7</color>
+    <color name="widget_muted">#FF9A9DA8</color>
+    <color name="widget_accent">#FFFF6B1A</color>
+    <color name="widget_track">#FF23252B</color>
+    <color name="widget_healthy">#FF3CCB52</color>
+    <color name="widget_warning">#FFFFA42E</color>
+    <color name="widget_critical">#FFFF5147</color>
+</resources>

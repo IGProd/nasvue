@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <!--
+    The app only talks to the owner's own NAS. DSM serves its UPnP description (used by the NAS
+    finder) over HTTP, and some owners run DSM on HTTP inside their home network, so cleartext is
+    allowed; the sign-in screen defaults to HTTPS and warns when HTTPS is off. HTTPS certificates are
+    checked by core/dsm (system trust, or the one certificate the owner trusted, pinned by SHA-256).
+    -->
+    <base-config cleartextTrafficPermitted="true" tools:ignore="InsecureBaseConfiguration">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

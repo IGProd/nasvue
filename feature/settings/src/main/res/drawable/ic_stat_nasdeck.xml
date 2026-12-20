@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar icon of the phone alerts: a NAS with two drive bays and a light, in one colour as Android asks. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M7,2h10a3,3 0,0 1,3 3v14a3,3 0,0 1,-3 3h-10a3,3 0,0 1,-3 -3v-14a3,3 0,0 1,3 -3zM8,5.5a1,1 0,0 0,-1 1v3a1,1 0,0 0,1 1h8a1,1 0,0 0,1 -1v-3a1,1 0,0 0,-1 -1zM8,12.5a1,1 0,0 0,-1 1v3a1,1 0,0 0,1 1h8a1,1 0,0 0,1 -1v-3a1,1 0,0 0,-1 -1zM16.5,19.3a0.9,0.9 0,1 0,0.01 0z" />
+</vector>

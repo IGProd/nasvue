@@ -1,0 +1,12 @@
+{
+  "data": [
+    {"type": "local_user", "id": "1024", "name": "admin", "desc": "System default user", "is_enforced": true},
+    {"type": "local_user", "id": "1026", "name": "demo", "desc": "Demo account", "is_enforced": true},
+    {"type": "local_user", "id": "1027", "name": "nadia", "desc": "", "is_enforced": false},
+    {"type": "local_user", "id": "1028", "name": "yousef", "desc": "", "is_enforced": false},
+    {"type": "local_group", "id": "101", "name": "administrators", "desc": "System default admin group", "is_enforced": true},
+    {"type": "local_group", "id": "100", "name": "users", "desc": "System default group", "is_enforced": false},
+    {"type": "local_group", "id": "65536", "name": "family", "desc": "Home", "is_enforced": false}
+  ],
+  "total": 7
+}

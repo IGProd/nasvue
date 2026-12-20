@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nasvue 0.4.1 — Security self-assessment</title>
+<!--
+  Source of docs/security/nasvue-0.4.1-security-self-assessment.pdf. It names no real NAS, address, account or network.
+  Print it with Chromium (the fonts are the website's, so file access is needed):
+  chrome --headless --allow-file-access-from-files --no-pdf-header-footer \
+      --print-to-pdf=nasvue-0.4.1-security-self-assessment.pdf self-assessment-0.4.1.html
+-->
+<style>
+  @font-face { font-family: "Inter"; font-weight: 400; src: url("../../web/site/public/assets/fonts/inter-regular.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 500; src: url("../../web/site/public/assets/fonts/inter-medium.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url("../../web/site/public/assets/fonts/inter-semibold.woff2") format("woff2"); }
+  @font-face { font-family: "Inter Display"; font-weight: 700; src: url("../../web/site/public/assets/fonts/inter-display-bold.woff2") format("woff2"); }
+  @page { size: A4; margin: 14mm 15mm 13mm 15mm; }
+  :root { --ink: #16181d; --soft: #4a505c; --line: #e3e5ea; --tint: #f6f7f9; --accent: #e8590c; --pass: #1f8a4c; --fail: #c62828; --nt: #6b7280; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 400 9.3pt/1.45 "Inter", "Segoe UI", "Liberation Sans", Arial, sans-serif; color: var(--ink); }
+  h1, h2 { font-family: "Inter Display", "Inter", sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+  h1 { font-size: 22pt; line-height: 1.15; margin: 0 0 4pt; }
+  h2 { font-size: 13pt; margin: 14pt 0 6pt; padding-top: 2pt; border-top: 2px solid var(--accent); break-after: avoid; }
+  h3 { font-size: 10pt; font-weight: 600; margin: 10pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  .kicker { font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 8pt; margin-bottom: 6pt; }
+  .lede { font-size: 11pt; color: var(--soft); margin-bottom: 8pt; }
+  .meta { color: var(--soft); font-size: 8.8pt; }
+  .note { background: var(--tint); border-left: 3px solid var(--accent); padding: 6pt 9pt; margin: 8pt 0; }
+  .glance { display: flex; gap: 8pt; margin: 10pt 0 8pt; }
+  .count { flex: 1; border: 1px solid var(--line); border-radius: 6pt; padding: 7pt 9pt; }
+  .count b { display: block; font: 700 18pt/1.1 "Inter Display", "Inter", sans-serif; }
+  .count.pass b { color: var(--pass); } .count.fail b { color: var(--fail); } .count.nt b { color: var(--nt); }
+  ul { margin: 0 0 6pt; padding-left: 14pt; } li { margin: 0 0 3pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 8.8pt; }
+  th { text-align: left; font-weight: 600; color: var(--soft); border-bottom: 1.5px solid var(--ink); padding: 3pt 5pt; }
+  td { border-bottom: 1px solid var(--line); padding: 3.2pt 5pt; vertical-align: top; }
+  tr { break-inside: avoid; }
+  td.id { white-space: nowrap; color: var(--soft); font-weight: 600; width: 26pt; }
+  .r { display: inline-block; font-weight: 600; font-size: 7.6pt; letter-spacing: 0.04em; padding: 1pt 5pt; border-radius: 3pt; color: #fff; white-space: nowrap; }
+  .r.pass { background: var(--pass); } .r.fail { background: var(--fail); } .r.nt { background: var(--nt); }
+  td.res { width: 62pt; }
+  table.checks { table-layout: fixed; }
+  table.checks th:nth-child(1) { width: 26pt; } table.checks th:nth-child(3) { width: 66pt; } table.checks th:nth-child(4) { width: 36%; }
+  .how { color: var(--soft); }
+  code, .mono { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 8pt; word-break: break-all; }
+  .kv td:first-child { width: 118pt; color: var(--soft); }
+  footer { margin-top: 14pt; padding-top: 6pt; border-top: 1px solid var(--line); color: var(--soft); font-size: 8.2pt; }
+</style>
+</head>
+<body>
+
+<div class="kicker">Security self-assessment</div>
+<h1>Nasvue for Android 0.4.1</h1>
+<p class="lede">What we checked in the app, how we checked it, and what we found.</p>
+<p class="meta">13 December 2026, updated 20 December 2026 · IGProd, the developer of Nasvue</p>
+
+<div class="note">This is a self-assessment by the developer, with public tools and a real phone. It is not an independent
+audit, and no one outside IGProd has reviewed it. Each check below says how it was done, so anyone can repeat it.</div>
+
+<div class="glance">
+  <div class="count pass"><b>24</b>checks passed</div>
+  <div class="count fail"><b>2</b>checks failed</div>
+  <div class="count nt"><b>4</b>not tested</div>
+</div>
+
+<ul>
+  <li>The app connects to your NAS, and to Google Play for Pro and updates. We run no server for the app, and the app sends nothing to us.</li>
+  <li>Version 0.4.1 has no ads, no analytics and no crash-reporting service.</li>
+  <li>Your DSM password goes only to your NAS, in the body of the sign-in request. On the phone it is kept only encrypted, with a key from the Android Keystore.</li>
+  <li>A certificate the app has not seen for your NAS stops the sign-in before anything is sent, until you check it.</li>
+  <li>Two checks failed in 0.4.1 (D7, D8). Both are fixed in the source code after 0.4.1 and ship with the next version.</li>
+</ul>
+
+<h2>1. The build we checked</h2>
+<table class="kv">
+  <tr><td>App</td><td>Nasvue, package <code>com.igprod.nasdeck</code></td></tr>
+  <tr><td>Version</td><td>0.4.1 (version code 9)</td></tr>
+  <tr><td>Source commit</td><td><code>62885a88b4264fd52b06ed9ba367c541e790a767</code>, in the private repository the public one was made from</td></tr>
+  <tr><td>Release bundle (AAB), SHA-256</td><td><code>73d7649f6105256f789fa242cbd00740d1220d25255382d9076c8180f0a5e36b</code></td></tr>
+  <tr><td>Signing</td><td>The bundle is signed with our upload key. Google Play signs the APKs it delivers with the app signing key, so the files on a phone have other hashes.</td></tr>
+  <tr><td>Phone tests</td><td>One phone, Android 14, with debug builds of this version's code. The last change of this version, the Sign out question that names the saved NAS when DSM's status is missing, was checked on the phone as well. The debug build adds test hooks that only a computer with debugging access (adb) can reach; the release build has none of them (check B2).</td></tr>
+</table>
+
+<h2>2. How we tested</h2>
+<ul>
+  <li><b>On a real NAS.</b> Sign-in over HTTPS with 2-step verification, then normal use of the app's screens. We recorded the network connections of the app's own Linux user every second, the app's log (logcat), its private files, and its memory. Only read-only calls were made on the NAS.</li>
+  <li><b>On a stand-in DSM.</b> A small server written for these tests (<code>tools/security/mock_dsm.py</code> in the source) answers the sign-in and File Station's uploads like DSM, with a synthetic account and one shared folder. We chose its certificates and answers. It logs where each value arrives (the address or the body of a request), never the value itself.</li>
+  <li><b>On the release build.</b> Its manifest, permissions, components and code, with apktool, jadx and MobSF.</li>
+  <li><b>On the source code.</b> Semgrep for code patterns, Gitleaks for secrets in the whole git history, OSV-Scanner for known vulnerabilities in the dependencies.</li>
+</ul>
+
+<h2>3. Results</h2>
+
+<h3>Network</h3>
+<table class="checks">
+  <tr><th>ID</th><th>Check</th><th>Result</th><th>How</th></tr>
+  <tr><td class="id">N1</td><td>The app connects only to the NAS, to the phone's DNS resolver, and to Google (Google Play's billing library).</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Connections of the app's user, read every second from <code>/proc/net/tcp</code> and <code>tcp6</code>, during sign-in and use; the app's log.</td></tr>
+  <tr><td class="id">N2</td><td>No ad, analytics or crash-reporting service is contacted or built in.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">No such connection (N1). No such library among the dependencies (Gradle lockfiles), and none of their names or domains in the release code. No advertising ID permission (B3).</td></tr>
+</table>
+
+<h3>Sign-in and transport</h3>
+<table class="checks">
+  <tr><th>ID</th><th>Check</th><th>Result</th><th>How</th></tr>
+  <tr><td class="id">S1</td><td>The password travels only in the body of a POST request, never in its address (URL).</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Stand-in DSM log of every request.</td></tr>
+  <tr><td class="id">S2</td><td>The DSM session id travels in the request body and a cookie, and its SynoToken in a header, never in the address, for the API calls tested. File uploads are the exception (risk R1).</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Stand-in DSM log of every request.</td></tr>
+  <tr><td class="id">S3</td><td>A certificate the phone does not trust stops the sign-in before any request. The app shows who issued it, its validity and its SHA-256 fingerprint, and goes on only if you tap Trust.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Stand-in DSM with a self-signed certificate: zero requests before Trust.</td></tr>
+  <tr><td class="id">S4</td><td>After Trust, the app accepts that exact certificate and no other (SHA-256 pin).</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Certificate swapped on the stand-in DSM.</td></tr>
+  <tr><td class="id">S5</td><td>When a NAS shows another certificate than before, whether you trusted it in the app or the phone trusted it, a red warning says the certificate changed, and nothing is sent.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Stand-in DSM, both cases: zero requests reached it.</td></tr>
+  <tr><td class="id">S6</td><td>The app does not follow redirects to another server.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Stand-in DSM answering with a redirect: the target received nothing, and the app showed an error.</td></tr>
+  <tr><td class="id">S7</td><td>HTTPS is on by default. Turning it off shows a warning that the password would cross the network unencrypted.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Sign-in page on the phone.</td></tr>
+  <tr><td class="id">S8</td><td>The app trusts only the phone's system certificate authorities, not certificates a user or an app installed.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Network security configuration of the release APK.</td></tr>
+  <tr><td class="id">S9</td><td>File uploads go only to the NAS whose certificate you trusted, and never carry the password. With another certificate, the upload stops before anything is sent.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Stand-in DSM: an upload from Files arrived with the session (R1) and no password. With the certificate swapped, the app refused the handshake three times and sent no request; the transfer showed a generic error. Photo backup uses the same upload call and was not run.</td></tr>
+</table>
+
+<h3>Data on the phone</h3>
+<table class="checks">
+  <tr><th>ID</th><th>Check</th><th>Result</th><th>How</th></tr>
+  <tr><td class="id">D1</td><td>The password and the 2-step device id are stored encrypted (AES-256-GCM, key in the Android Keystore). No readable copy is in the app's files.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">The app's private files, real NAS and stand-in DSM; the synthetic password searched as UTF-8 and UTF-16.</td></tr>
+  <tr><td class="id">D2</td><td>The app's log holds no password, session, token, cookie, one-time code, account name or NAS address.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">logcat of the app during both test sessions, searched for each.</td></tr>
+  <tr><td class="id">D3</td><td>Android backups and device-to-device transfers leave out the account file and the Pro purchase.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Backup rules of the release APK.</td></tr>
+  <tr><td class="id">D4</td><td>After sign-in, the password is no longer in the app's memory.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Heap dump after sign-in and garbage collection: the synthetic password was not found.</td></tr>
+  <tr><td class="id">D5</td><td>Sign out ends the DSM session and deletes the saved password.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Logout call in the stand-in DSM log; the app's files after.</td></tr>
+  <tr><td class="id">D6</td><td>Removing a NAS deletes its address, account, password and cached answers from the phone.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">No file of the app mentions it after removal.</td></tr>
+  <tr><td class="id">D7</td><td>A password field does not give the text typed in it to accessibility services that are not accessibility tools.</td><td class="res"><span class="r fail">FAIL</span></td><td class="how">Screen tree of the sign-in form on the phone (uiautomator): the password field exposed its whole text, as Compose's secure text field does. Fixed in the source after 0.4.1: password fields are marked as sensitive data, which Android 14 and later show only to accessibility tools such as TalkBack (unit test <code>PasswordFieldTest</code>). Older Android versions do not support this marking.</td></tr>
+  <tr><td class="id">D8</td><td>Removing a NAS also deletes the SSH host keys you accepted for it.</td><td class="res"><span class="r fail">FAIL</span></td><td class="how">Code review: 0.4.1 kept them, public keys with the NAS's address and port. Fixed in the source after 0.4.1 (unit test <code>NasSshHostsTest</code>).</td></tr>
+</table>
+
+<h3>Build and code</h3>
+<table class="checks">
+  <tr><th>ID</th><th>Check</th><th>Result</th><th>How</th></tr>
+  <tr><td class="id">B1</td><td>The release build is not debuggable.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Release manifest (apktool).</td></tr>
+  <tr><td class="id">B2</td><td>The debug test hooks are absent from the release build. Exported: the launcher screen, and four parts that only Android itself, or a computer with debugging access (adb), may call (a Quick Settings tile, the job scheduler, two receivers behind a shell-only permission).</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Release manifest and code (apktool, jadx).</td></tr>
+  <tr><td class="id">B3</td><td>The app asks only for the permissions its features use. Internet, local network and network state (to reach the NAS), notifications (transfers, phone alerts), photos and videos (photo backup), start after a restart, wake lock and foreground service (scheduled phone alerts, transfers), Google Play billing. No location, contacts, camera, microphone or advertising ID.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Release manifest (apktool).</td></tr>
+  <tr><td class="id">B4</td><td>No known vulnerability in the dependencies.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">OSV-Scanner on the 15 Gradle lockfiles (425 packages).</td></tr>
+  <tr><td class="id">B5</td><td>No secret in the source or its history.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Gitleaks on all 94 commits.</td></tr>
+  <tr><td class="id">B6</td><td>No open finding from the code scan. Semgrep raised 3 points, each reviewed: the launcher screen is exported (Android requires it); a debug-only screen is exported (absent from release, and only a computer with debugging access may open it); MD5 is used inside OpenSSL's key derivation, which DSM's own request encryption requires, within HTTPS.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">Semgrep, 299 rules (Kotlin, Java, secrets, OWASP Top 10) on 443 files.</td></tr>
+  <tr><td class="id">B7</td><td>MobSF finds no tracker (none of the 432 it knows), and none of the points it raises is an open vulnerability. Its own score is 43/100: it counts patterns, in the app and in the libraries, each reviewed below.</td><td class="res"><span class="r pass">PASS</span></td><td class="how">MobSF static analysis of the release APK.</td></tr>
+</table>
+
+
+<p><b>MobSF's points, reviewed.</b> Four marked high:</p>
+<ul>
+  <li><i>Clear text allowed for all domains.</i> On purpose: some owners run DSM over HTTP inside their home network (S7, R2). HTTPS is the default.</li>
+  <li><i>Installs on Android 7.0 (minSdk 24).</i> On purpose, so that older phones can reach their NAS; those Android versions no longer get security updates (R7).</li>
+  <li><i>AES in CBC mode with PKCS#5 padding, and MD5.</i> DSM's own encryption of the passwords in some requests (a new password, a user's password, your password confirmation, an encrypted shared folder's password), as DSM's web pages do it (SYNO.API.Encryption, OpenSSL's salted format). It adds to HTTPS. The app only encrypts and never decrypts, so it offers no padding oracle; MD5 only derives the key from a random 501-character passphrase.</li>
+  <li><i>Weak cipher (3DES).</i> The SSH library's last choice, used only with an SSH server that offers nothing newer. ChaCha20-Poly1305, AES-GCM and AES-CTR come first in its list.</li>
+</ul>
+<p>The 14 warnings: four components protected by permissions that only Android itself, or a computer with debugging access, holds (B2); backups (D3); trust in the system's certificate authorities (S8); MD5 (above); text that looks like secrets, which is labels such as "Password" and the descriptions Kotlin writes for its data classes (key=, password=), with no secret written in the code (B5); java.util.Random, a generator not meant for secrets: the app's own code uses plain random numbers only for the demo NAS's made-up charts, and SecureRandom for its encryption passphrases and IDs; SHA-1, as HMAC-SHA1 among the SSH library's choices, in Google Play's purchase signatures (SHA1withRSA, which the app checks), and in the name of a secure random generator (SHA1PRNG); SQLite queries inside two libraries, Google's log transport (which the billing library brings) and Android's WorkManager; a temporary file the terminal library may use to load its native code; and two numbers that look like IP addresses (the UPnP discovery address the app uses to find a NAS, and an algorithm identifier).</p>
+<p>For information, MobSF also notes that the app writes a log (D2 found nothing sensitive in it) and can copy to the clipboard (a sharing link when you tap Copy the link, or text you select and copy), and it lists six permissions as dangerous, all explained in B3.</p>
+
+<h3>Not tested</h3>
+<table class="checks">
+  <tr><th>ID</th><th>What</th><th>Result</th><th>Why</th></tr>
+  <tr><td class="id">T1</td><td>The SSH terminal's host-key checks, on the phone.</td><td class="res"><span class="r nt">NOT TESTED</span></td><td class="how">Reviewed in the code and covered by unit tests (<code>HostKeysTest</code>): a new or changed host key is shown for you to accept, and no password is sent if you refuse it.</td></tr>
+  <tr><td class="id">T2</td><td>Purchases and in-app updates.</td><td class="res"><span class="r nt">NOT TESTED</span></td><td class="how">Google Play runs them.</td></tr>
+  <tr><td class="id">T3</td><td>A rooted phone, or malware with root rights.</td><td class="res"><span class="r nt">NOT TESTED</span></td><td class="how">Out of scope: root can read any app's data.</td></tr>
+  <tr><td class="id">T4</td><td>Other phones and Android versions.</td><td class="res"><span class="r nt">NOT TESTED</span></td><td class="how">One phone, Android 14.</td></tr>
+</table>
+
+<h2>4. Where the app connects</h2>
+<table>
+  <tr><th>Destination</th><th>When</th><th>What it receives</th></tr>
+  <tr><td>Your NAS, at the address you enter</td><td>Sign-in, every screen, phone alerts about every 15 minutes</td><td>Your DSM account and password at sign-in, then the DSM session. HTTPS unless you turn it off.</td></tr>
+  <tr><td>The phone's DNS resolver</td><td>When the NAS address is a name</td><td>That name.</td></tr>
+  <tr><td>Google Play, through the Play Store app</td><td>Buying Pro, checking for updates</td><td>What Google Play needs for the purchase or the update.</td></tr>
+  <tr><td>Google's logging service</td><td>At start, from Google Play's billing library</td><td>The library's own diagnostics, under Google's privacy policy. The app gives the library nothing from your NAS.</td></tr>
+</table>
+<p>Nothing else: no server of ours, no ad, analytics or crash-reporting service. The app shows no web pages, and it does not use Google's Play Integrity API.</p>
+
+<h2>5. What the app keeps on the phone</h2>
+<table>
+  <tr><th>What</th><th>Where</th><th>Protection</th></tr>
+  <tr><td>DSM password; 2-step device id</td><td>App-private settings</td><td>Encrypted, AES-256-GCM, with a key the Android Keystore keeps. Left out of backups.</td></tr>
+  <tr><td>NAS address, port, account name, NAS name and model</td><td>App-private settings</td><td>Not encrypted. Left out of backups and device transfers.</td></tr>
+  <tr><td>The NAS's last answers, for a quick start</td><td>App-private folder that Android never backs up</td><td>Not encrypted. Deleted with the NAS.</td></tr>
+  <tr><td>Pro purchase</td><td>App-private settings</td><td>Signed by Google Play and checked with Play's public key. Left out of backups.</td></tr>
+  <tr><td>SSH host keys you accepted</td><td>App-private settings</td><td>Public keys only. In 0.4.1 they stay after the NAS is removed (D8).</td></tr>
+</table>
+<p>App-private storage is readable only by the app itself, unless the phone is rooted.</p>
+
+<h2>6. Remaining risks and limits</h2>
+<ul>
+  <li><b>R1.</b> File uploads put the DSM session in the request address, as Synology's File Station API documents its uploads. HTTPS encrypts it on the network, but the NAS may write it to its own web logs.</li>
+  <li><b>R2.</b> Plain HTTP stays available, because some owners use it inside their home network. With it, the password crosses that network unencrypted; the app warns before.</li>
+  <li><b>R3.</b> A self-signed certificate is trusted on first use: the first time, compare the fingerprint the app shows with the one in DSM (Control Panel, Security, Certificate).</li>
+  <li><b>R4.</b> Google Play's billing library sends its own diagnostics to Google (section 4). The app uses that library for Pro, as Google ships it.</li>
+  <li><b>R5.</b> A password typed in the app passes through memory, and the Android runtime offers no way to wipe it. The app drops it after sign-in (D4); reading another app's memory needs root or a debuggable build.</li>
+  <li><b>R6.</b> The NAS address, account name and NAS name are stored without encryption, in app-private storage that is left out of backups.</li>
+  <li><b>R7.</b> The app installs on Android 7.0 and later. Phones on versions that no longer get security updates carry their own risks.</li>
+  <li><b>R8.</b> This is a self-assessment, with the limits of section 3 (Not tested).</li>
+</ul>
+
+<h2>7. Tools and versions</h2>
+<table>
+  <tr><th>Tool</th><th>Version</th><th>Used for</th></tr>
+  <tr><td>Android Debug Bridge</td><td>1.0.41 (platform-tools 37.0.1)</td><td>The phone: logcat, files of the debug build, heap dumps</td></tr>
+  <tr><td>Python</td><td>3.12.3</td><td>The stand-in DSM; searches in heap dumps</td></tr>
+  <tr><td>apktool</td><td>2.12.1</td><td>Release manifest and resources</td></tr>
+  <tr><td>jadx</td><td>1.5.3</td><td>Release code</td></tr>
+  <tr><td>apksigner</td><td>build-tools 36.0.0</td><td>Release signature</td></tr>
+  <tr><td>MobSF</td><td>4.7.2</td><td>Static analysis of the release APK</td></tr>
+  <tr><td>Semgrep</td><td>1.188.0</td><td>Source code, 299 rules</td></tr>
+  <tr><td>Gitleaks</td><td>8.30.1</td><td>Secrets in the git history</td></tr>
+  <tr><td>OSV-Scanner</td><td>2.7.0</td><td>Known vulnerabilities in dependencies</td></tr>
+  <tr><td>Gradle, OpenJDK</td><td>9.9.3, 21.0.13</td><td>The builds</td></tr>
+</table>
+
+<footer>Nasvue is made by IGProd. The source code, this report and the privacy policy are in Nasvue's public GitHub repository. This document covers version 0.4.1; D7 and D8 are fixed in the source code after it.</footer>
+</body>
+</html>

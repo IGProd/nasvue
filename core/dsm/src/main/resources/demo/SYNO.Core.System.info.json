@@ -1,0 +1,17 @@
+{
+ "cpu_clock_speed": 1997,
+ "cpu_cores": "4",
+ "cpu_family": "Celeron",
+ "cpu_series": "J4125",
+ "cpu_vendor": "INTEL",
+ "firmware_date": "2026/11/20",
+ "firmware_ver": "DSM 7.3-81180 Update 1",
+ "model": "DS224+",
+ "ram_size": 6144,
+ "sys_temp": 41,
+ "sys_tempwarn": false,
+ "systempwarn": false,
+ "temperature_warning": false,
+ "time_zone_desc": "(GMT+01:00) Casablanca",
+ "up_time": "363:12:05"
+}

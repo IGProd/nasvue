@@ -1,0 +1,16 @@
+# Nasvue push relay: DSM's webhook to Firebase Cloud Messaging. Steps in README.md.
+name = "nasdeck-push"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Secrets, set with `wrangler secret put`, never in this file: PUSH_SECRET, FCM_SERVICE_ACCOUNT.
+
+# 30 calls a minute for each phone address (and each token at /register), per Cloudflare location.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 30
+  period = 60

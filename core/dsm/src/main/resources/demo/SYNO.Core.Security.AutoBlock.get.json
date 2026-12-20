@@ -1,0 +1,7 @@
+{
+ "enable": true,
+ "attempts": 10,
+ "within_mins": 5,
+ "enable_expire": true,
+ "expire_day": 7
+}

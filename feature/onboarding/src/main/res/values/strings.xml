@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_brand">Nasvue</string>
+    <string name="onboarding_welcome_title">Your NAS,\nbeautifully simple</string>
+    <string name="onboarding_welcome_body">Health, storage, updates and activity of your Synology NAS, live on your phone.</string>
+    <string name="onboarding_find">Find my NAS</string>
+    <string name="onboarding_manual">Enter address manually</string>
+    <string name="onboarding_demo">Try the demo, no NAS needed</string>
+    <string name="onboarding_disclaimer">Nasvue is not affiliated with Synology Inc.</string>
+
+    <string name="onboarding_finder_title">Find your NAS</string>
+    <string name="onboarding_scanning">Looking for your NAS</string>
+    <string name="onboarding_scanning_hint">Keep your phone on the same Wi-Fi as your NAS.</string>
+    <string name="onboarding_found_count">%d NAS found</string>
+    <string name="onboarding_found_hint">Tap your NAS to sign in.</string>
+    <string name="onboarding_none_title">No NAS found</string>
+    <string name="onboarding_none_body">Your phone has to be on the same Wi-Fi network as the NAS. Over a VPN, enter the address manually.</string>
+    <string name="onboarding_scan_again">Search again</string>
+    <string name="onboarding_found_address">%1$s · %2$s:%3$d</string>
+    <!-- Over a VPN the finder asks the networks behind it host by host: the NAS answers without its name. -->
+    <string name="onboarding_found_vpn_title">NAS on your VPN</string>
+    <string name="onboarding_found_vpn">%1$s:%2$d · via VPN</string>
+    <string name="onboarding_scanning_hint_vpn">You are on a VPN: Nasvue also asks the networks behind it.</string>
+    <string name="onboarding_none_body_vpn">Over a VPN, the search asks the NAS saved here and the networks your VPN shares, on DSM\'s standard ports. Enter your NAS\'s address and port.</string>
+
+    <string name="onboarding_sign_in_title">Sign in</string>
+    <string name="onboarding_address">Address</string>
+    <string name="onboarding_address_hint">IP address or domain</string>
+    <string name="onboarding_port">Port</string>
+    <string name="onboarding_https">Secure connection (HTTPS)</string>
+    <string name="onboarding_http_warning">Without HTTPS your password crosses the network unencrypted.</string>
+    <string name="onboarding_account">DSM account</string>
+    <string name="onboarding_password">Password</string>
+    <string name="onboarding_show_password">Show password</string>
+    <string name="onboarding_hide_password">Hide password</string>
+    <string name="onboarding_sign_in">Sign in</string>
+    <string name="onboarding_signing_in">Signing in…</string>
+    <string name="onboarding_checking_code">Checking the code…</string>
+    <string name="onboarding_admin_note">Use an administrator account. Your password stays on this phone, encrypted, and goes only to your NAS.</string>
+
+    <string name="onboarding_otp_title">2-step verification</string>
+    <string name="onboarding_otp_body">Enter the code of your authenticator app (Synology Secure SignIn, Google Authenticator…). DSM will then trust this phone.</string>
+    <string name="onboarding_otp_code">Verification code</string>
+    <string name="onboarding_verify">Verify</string>
+
+    <string name="onboarding_cert_title">Trust this NAS?</string>
+    <string name="onboarding_cert_changed_title">The NAS certificate changed</string>
+    <string name="onboarding_cert_body">Your NAS uses a certificate this phone does not know, as most NAS do. Trust it only if the fingerprint matches the one in DSM: Control Panel › Security › Certificate.</string>
+    <string name="onboarding_cert_changed_body">This NAS shows another certificate than the one you trusted. If you did not renew it in DSM, someone may be listening on this network: do not continue.</string>
+    <string name="onboarding_cert_issued_to">Issued to</string>
+    <string name="onboarding_cert_issued_by">Issued by</string>
+    <string name="onboarding_cert_valid_until">Valid until</string>
+    <string name="onboarding_cert_fingerprint">SHA-256 fingerprint</string>
+    <string name="onboarding_trust">Trust</string>
+    <string name="onboarding_cancel">Cancel</string>
+    <string name="onboarding_intro_live_title">Live, as DSM\nshows it</string>
+    <string name="onboarding_intro_live_body">CPU, memory, drives and network as your NAS measures them, in charts that keep moving.</string>
+    <string name="onboarding_intro_shield_title">Your sign-in\nstays yours</string>
+    <string name="onboarding_intro_shield_body">The password is sealed on this phone and goes only to your NAS.</string>
+    <string name="onboarding_intro_radar_title">Finds your NAS\nfor you</string>
+    <string name="onboarding_intro_radar_body">On your Wi-Fi in seconds, or through your VPN when you are away.</string>
+    <string name="onboarding_intro_page">Page %1$d of %2$d</string>
+    <string name="onboarding_saved_title">Your NAS</string>
+    <string name="onboarding_saved_hint">Tap a NAS to show it. Each keeps its own sign-in, sealed on this phone.</string>
+    <string name="onboarding_saved_active">Active</string>
+    <string name="onboarding_saved_line">%1$s · %2$s</string>
+    <string name="onboarding_saved_show">Show %1$s</string>
+    <string name="onboarding_saved_change">Change the sign-in of %1$s</string>
+    <string name="onboarding_saved_remove">Remove %1$s</string>
+    <string name="onboarding_saved_none_title">No NAS saved</string>
+    <string name="onboarding_saved_none_body">Find a NAS on your network, or tap + to enter its address.</string>
+    <string name="onboarding_saved_add">Add a NAS by its address</string>
+    <string name="onboarding_saved_find">Find a NAS</string>
+    <string name="onboarding_remove_title">Remove %1$s?</string>
+    <string name="onboarding_remove_body">Nasvue forgets its address, account and password on this phone. Nothing changes on the NAS.</string>
+    <string name="onboarding_remove">Remove</string>
+
+    <string name="onboarding_problem_unreachable">The NAS does not answer at this address and port. Check them, and that the phone is on the NAS network or VPN.</string>
+    <string name="onboarding_problem_not_dsm">Something answered, but not DSM. Check the port: DSM uses 5001 for HTTPS and 5000 for HTTP unless you changed them.</string>
+    <string name="onboarding_problem_wrong_credentials">Wrong account or password.</string>
+    <string name="onboarding_problem_account_disabled">This DSM account is disabled.</string>
+    <string name="onboarding_problem_not_admin">Nasvue needs an account of the administrators group.</string>
+    <string name="onboarding_problem_otp_wrong">This code is wrong or expired. Enter the current one.</string>
+    <string name="onboarding_problem_otp_setup">DSM requires 2-step verification for this account. Set it up in DSM first, then sign in here.</string>
+    <string name="onboarding_problem_ip_blocked">DSM blocked this phone after too many failed sign-ins. Unblock it in DSM: Control Panel › Security › Protection.</string>
+    <string name="onboarding_problem_password_expired">The password expired. Change it in DSM, then sign in here.</string>
+    <string name="onboarding_problem_missing">Fill in the address, port, account and password.</string>
+    <string name="onboarding_problem_other">Sign-in failed. Try again.</string>
+    <string name="onboarding_permission_needed">Allow access to devices on your local network so Nasvue can reach your NAS.</string>
+</resources>

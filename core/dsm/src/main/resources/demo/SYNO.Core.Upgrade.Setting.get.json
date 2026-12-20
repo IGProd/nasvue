@@ -1,0 +1,8 @@
+{
+ "autoupdate_type": "hotfix-security",
+ "schedule": {
+  "hour": 3,
+  "minute": 0,
+  "week_day": "0,1,2,3,4,5,6"
+ }
+}

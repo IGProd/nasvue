@@ -1,0 +1,88 @@
+name: Build
+
+# Runs when asked: Actions tab, or `gh workflow run build.yml`.
+on:
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: Also draw the layout pictures (LayoutScreenshots, light and dark) and upload them
+        type: boolean
+        default: false
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
+        with:
+          packages: platform-tools platforms;android-37.2 build-tools;36.0.0
+          log-accepted-android-sdk-licenses: false
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
+
+      # Optional: a fixed debug key (repository secret), so a CI build updates a test phone's debug build in
+      # place (same signature) and keeps its sign-in. Debug builds only.
+      - name: Debug signing key
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            mkdir -p ~/.android
+            printf '%s' "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+          fi
+
+      # The full check.
+      - name: Unit tests, debug APK and lint
+        run: ./gradlew --no-daemon --continue testDebugUnitTest :app:assembleDebug :app:lintDebug
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: solaris-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
+          if-no-files-found: error
+
+      # Pictures of the screens without a device (Robolectric and Roborazzi), to check layouts and contrast:
+      # the app's pages signed out, the package pages, Storage and Pro with sample answers.
+      - name: Layout pictures
+        if: inputs.screenshots
+        run: >-
+          ./gradlew --no-daemon -Pscreenshots
+          :app:testDebugUnitTest --tests '*LayoutScreenshots*'
+          :feature:services:testDebugUnitTest --tests '*PagePictures*'
+          :feature:storage:testDebugUnitTest --tests '*StoragePictures*'
+          :feature:protection:testDebugUnitTest --tests '*ProPictures*'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: inputs.screenshots
+        with:
+          name: layout-pictures
+          path: |
+            app/build/outputs/roborazzi/*.png
+            feature/services/build/outputs/roborazzi/*.png
+            feature/storage/build/outputs/roborazzi/*.png
+            feature/protection/build/outputs/roborazzi/*.png
+          retention-days: 7
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: reports
+          path: |
+            app/build/reports/lint-results-debug.html
+            **/build/reports/tests/testDebugUnitTest/
+          retention-days: 7
+          if-no-files-found: ignore

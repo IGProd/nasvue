@@ -1,0 +1,41 @@
+{
+ "tasks": [
+  {
+   "action": "Run: /volume1/docker/scripts/update-containers.sh",
+   "can_delete": true,
+   "can_edit": true,
+   "can_run": true,
+   "enable": true,
+   "id": 1,
+   "name": "Update containers",
+   "next_trigger_time": "2026-12-08 04:00",
+   "owner": "root",
+   "real_owner": "root",
+   "type": "script"
+  },
+  {
+   "action": "Run: /volume1/homes/scripts/clean-downloads.sh",
+   "can_delete": true,
+   "can_edit": true,
+   "can_run": true,
+   "enable": false,
+   "id": 2,
+   "name": "Clean downloads",
+   "next_trigger_time": "",
+   "owner": "demo",
+   "real_owner": "demo",
+   "type": "script"
+  },
+  {
+   "name": "Mail me at start-up",
+   "type": "event_script",
+   "enable": true,
+   "owner": "root",
+   "id": 3,
+   "can_run": true,
+   "can_edit": true,
+   "can_delete": true
+  }
+ ],
+ "total": 3
+}

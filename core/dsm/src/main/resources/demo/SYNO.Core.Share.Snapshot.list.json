@@ -1,0 +1,35 @@
+{
+ "snapshots": [
+  {
+   "desc": "Scheduled snapshot taken by demo",
+   "lock": false,
+   "schedule_snapshot": true,
+   "time": "GMT+01-2026.12.07-03.00.01"
+  },
+  {
+   "desc": "Scheduled snapshot taken by demo",
+   "lock": false,
+   "schedule_snapshot": true,
+   "time": "GMT+01-2026.12.06-03.00.02"
+  },
+  {
+   "desc": "Before the photo import",
+   "lock": true,
+   "schedule_snapshot": false,
+   "time": "GMT+01-2026.12.05-18.42.10"
+  },
+  {
+   "desc": "Scheduled snapshot taken by demo",
+   "lock": false,
+   "schedule_snapshot": true,
+   "time": "GMT+01-2026.12.05-03.00.01"
+  },
+  {
+   "desc": "Scheduled snapshot taken by demo",
+   "lock": false,
+   "schedule_snapshot": true,
+   "time": "GMT+01-2026.11.30-03.00.02"
+  }
+ ],
+ "total": 5
+}

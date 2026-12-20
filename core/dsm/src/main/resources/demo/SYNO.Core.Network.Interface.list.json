@@ -1,0 +1,22 @@
+{
+ "list_data": [
+  {
+   "ifname": "eth0",
+   "type": "lan",
+   "status": "connected",
+   "ip": "192.168.1.20",
+   "mask": "255.255.255.0",
+   "speed": 1000,
+   "use_dhcp": true
+  },
+  {
+   "ifname": "eth1",
+   "type": "lan",
+   "status": "disconnected",
+   "ip": "",
+   "mask": "",
+   "speed": 0,
+   "use_dhcp": true
+  }
+ ]
+}

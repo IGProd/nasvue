@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: the NAS password is sealed with a Keystore key that never leaves this phone. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="nas_account.xml" />
+    <exclude domain="sharedpref" path="pro.xml" />
+    <!-- What Instant alerts left before 0.4.1, until OldPush removes the NAS's webhook: it stays on this phone. -->
+    <exclude domain="sharedpref" path="push.xml" />
+</full-backup-content>

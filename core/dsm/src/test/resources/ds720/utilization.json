@@ -1,0 +1,25 @@
+{
+  "cpu": {
+    "15min_load": 229,
+    "1min_load": 117,
+    "5min_load": 129,
+    "device": "System",
+    "other_load": 11,
+    "system_load": 3,
+    "user_load": 33
+  },
+  "memory": {
+    "avail_real": 1927668,
+    "avail_swap": 5384732,
+    "buffer": 9640,
+    "cached": 1638160,
+    "device": "Memory",
+    "memory_size": 6291456,
+    "real_usage": 39,
+    "si_disk": 0,
+    "so_disk": 0,
+    "swap_usage": 4,
+    "total_real": 5914756,
+    "total_swap": 5648300
+  }
+}

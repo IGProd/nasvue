@@ -1,0 +1,105 @@
+{
+ "files": [
+  {
+   "name": "Notes.txt",
+   "path": "/homes/demo/Documents/Notes.txt",
+   "isdir": false,
+   "additional": {
+    "time": {
+     "mtime": 1796551200
+    },
+    "size": 1294
+   }
+  },
+  {
+   "name": "Meeting notes.docx",
+   "path": "/homes/demo/Documents/Meeting notes.docx",
+   "isdir": false,
+   "additional": {
+    "time": {
+     "mtime": 1796464800
+    },
+    "size": 22816
+   }
+  },
+  {
+   "name": "Budget 2026.xlsx",
+   "path": "/homes/demo/Documents/Budget 2026.xlsx",
+   "isdir": false,
+   "additional": {
+    "time": {
+     "mtime": 1796263200
+    },
+    "size": 48213
+   }
+  },
+  {
+   "name": "Photos 2025.zip",
+   "path": "/homes/demo/Archives/Photos 2025.zip",
+   "isdir": false,
+   "additional": {
+    "time": {
+     "mtime": 1795600800
+    },
+    "size": 1288490188
+   }
+  },
+  {
+   "name": "Holidays 2026",
+   "path": "/photo/Holidays 2026",
+   "isdir": true,
+   "additional": {
+    "time": {
+     "mtime": 1796032800
+    }
+   }
+  },
+  {
+   "name": "Garden.jpg",
+   "path": "/photo/2026/Garden.jpg",
+   "isdir": false,
+   "additional": {
+    "time": {
+     "mtime": 1796205600
+    },
+    "size": 3481220
+   }
+  },
+  {
+   "name": "Sea at sunset.jpg",
+   "path": "/photo/Holidays 2026/Sea at sunset.jpg",
+   "isdir": false,
+   "additional": {
+    "time": {
+     "mtime": 1796119200
+    },
+    "size": 2950112
+   }
+  },
+  {
+   "name": "Holiday video.mp4",
+   "path": "/media/Videos/Holiday video.mp4",
+   "isdir": false,
+   "additional": {
+    "time": {
+     "mtime": 1796032800
+    },
+    "size": 734003200
+   }
+  },
+  {
+   "name": "compose.yaml",
+   "path": "/docker/nextcloud/compose.yaml",
+   "isdir": false,
+   "additional": {
+    "time": {
+     "mtime": 1796436000
+    },
+    "size": 681
+   }
+  }
+ ],
+ "finished": true,
+ "offset": 0,
+ "total": 9
+}

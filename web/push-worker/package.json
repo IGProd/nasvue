@@ -1,0 +1,9 @@
+{
+  "name": "nasdeck-push",
+  "private": true,
+  "type": "module",
+  "description": "Nasvue push relay: DSM's webhook to Firebase Cloud Messaging (Cloudflare Worker).",
+  "scripts": {
+    "test": "node --test"
+  }
+}

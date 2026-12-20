@@ -1,0 +1,26 @@
+{
+ "files": [
+  {
+   "name": "compose.yaml",
+   "path": "/photo/compose.yaml",
+   "isdir": false,
+   "additional": {
+    "size": 681,
+    "time": {
+     "mtime": 1796436000
+    }
+   }
+  },
+  {
+   "name": "Notes.txt",
+   "path": "/photo/Notes.txt",
+   "isdir": false,
+   "additional": {
+    "size": 350,
+    "time": {
+     "mtime": 1796349600
+    }
+   }
+  }
+ ]
+}

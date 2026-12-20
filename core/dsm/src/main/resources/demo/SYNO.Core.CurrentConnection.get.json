@@ -1,0 +1,9 @@
+{
+ "systime": "2026/12/7 10:30:00",
+ "total": 3,
+ "items": [
+  {"who": "admin", "from": "Pixel phone", "type": "HTTP/HTTPS", "descr": "DSM", "time": "2026/12/7 10:21:12", "did": "demo-phone", "pid": 0, "can_be_kicked": true, "is_current_connected": true, "user_can_be_disabled": false},
+  {"who": "sara", "from": "Family laptop", "type": "SMB", "descr": "", "time": "2026/12/7 8:02:40", "did": "", "pid": 18342, "can_be_kicked": true, "is_current_connected": false, "user_can_be_disabled": true},
+  {"who": "sara", "from": "Tablet", "type": "HTTP/HTTPS", "descr": "Synology Photos", "time": "2026/12/6 21:44:05", "did": "demo-tablet", "pid": 0, "can_be_kicked": true, "is_current_connected": false, "user_can_be_disabled": true}
+ ]
+}

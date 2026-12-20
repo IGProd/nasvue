@@ -1,0 +1,54 @@
+{
+ "shares": [
+  {
+   "name": "docker",
+   "path": "/docker",
+   "isdir": true,
+   "additional": {
+    "real_path": "/volume1/docker",
+    "volume_status": {
+     "freespace": 4190000000000,
+     "totalspace": 7750000000000
+    }
+   }
+  },
+  {
+   "name": "homes",
+   "path": "/homes",
+   "isdir": true,
+   "additional": {
+    "real_path": "/volume1/homes",
+    "volume_status": {
+     "freespace": 4190000000000,
+     "totalspace": 7750000000000
+    }
+   }
+  },
+  {
+   "name": "media",
+   "path": "/media",
+   "isdir": true,
+   "additional": {
+    "real_path": "/volume1/media",
+    "volume_status": {
+     "freespace": 4190000000000,
+     "totalspace": 7750000000000
+    }
+   }
+  },
+  {
+   "name": "photo",
+   "path": "/photo",
+   "isdir": true,
+   "additional": {
+    "real_path": "/volume1/photo",
+    "volume_status": {
+     "freespace": 4190000000000,
+     "totalspace": 7750000000000
+    }
+   }
+  }
+ ],
+ "total": 4,
+ "offset": 0
+}

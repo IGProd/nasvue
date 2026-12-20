@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "className": "SYNO.SDS.Backup.Application",
+   "title": "HyperBackup:backup_task_finished",
+   "msg": [],
+   "time": 1796364000,
+   "level": "NOTIFICATION_INFO"
+  },
+  {
+   "className": "SYNO.SDS.PkgManApp.Instance",
+   "title": "pkgmgr:package_updated",
+   "msg": [],
+   "time": 1796328000,
+   "level": "NOTIFICATION_INFO"
+  },
+  {
+   "className": "",
+   "title": "dsmnotify:system_up",
+   "msg": [],
+   "time": 1795129200,
+   "level": "NOTIFICATION_INFO"
+  }
+ ],
+ "total": 3
+}

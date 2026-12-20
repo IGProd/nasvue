@@ -1,0 +1,11 @@
+{
+ "records": [
+  {
+   "hostname": "homevault.example.com",
+   "provider": "Synology",
+   "status": "service_ddns_normal",
+   "enable": true,
+   "username": ""
+  }
+ ]
+}

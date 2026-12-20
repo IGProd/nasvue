@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="photos_title">Photos</string>
+    <string name="photos_space_personal">Personal</string>
+    <string name="photos_space_shared">Shared Space</string>
+
+    <string name="photos_tab_photos">Photos</string>
+    <string name="photos_tab_albums">Albums</string>
+    <string name="photos_tab_people">People</string>
+    <string name="photos_tab_places">Places</string>
+    <string name="photos_tab_things">Things</string>
+    <string name="photos_tab_tags">Tags</string>
+    <string name="photos_tab_folders">Folders</string>
+    <string name="photos_tab_videos">Videos</string>
+    <string name="photos_tab_recent">Recently added</string>
+    <string name="photos_tab_favorites">Favorites</string>
+
+    <string name="photos_loading">Reading Synology Photos</string>
+    <string name="photos_missing">Synology Photos is not installed on this NAS. Install it in Package Center to see your photos here.</string>
+    <string name="photos_open_packages">Open Package Center</string>
+    <string name="photos_not_allowed">This account may not use Synology Photos. An administrator allows it in DSM, Control Panel &gt; Application Privileges &gt; Synology Photos.</string>
+    <string name="photos_no_home">The Personal Space needs the user home service. An administrator turns it on in DSM, Control Panel &gt; User &amp; Group &gt; Advanced &gt; User Home.</string>
+    <string name="photos_no_shared_space">Shared Space is off, or this account has no access to it. An administrator turns it on in Synology Photos &gt; Settings &gt; Shared Space.</string>
+
+    <string name="photos_none">No photos here yet.</string>
+    <string name="photos_none_videos">No videos yet.</string>
+    <string name="photos_none_favorites">No favorites yet. Photos you heart in Synology Photos show here.</string>
+    <string name="photos_none_albums">No albums yet.</string>
+    <string name="photos_none_people">No people yet. Synology Photos groups faces once it has looked at your photos.</string>
+    <string name="photos_none_places">No places yet. Photos with a location show here.</string>
+    <string name="photos_none_things">No things yet. Synology Photos sorts photos by what they show once it has looked at them.</string>
+    <string name="photos_none_tags">No tags yet.</string>
+    <string name="photos_none_folder">This folder is empty.</string>
+
+    <string name="photos_today">Today</string>
+    <string name="photos_yesterday">Yesterday</string>
+    <plurals name="photos_count">
+        <item quantity="one">%1$d photo</item>
+        <item quantity="other">%1$d photos</item>
+    </plurals>
+    <string name="photos_unnamed">Unnamed</string>
+    <string name="photos_shared_with_me">Shared with me</string>
+    <string name="photos_my_albums">My albums</string>
+    <string name="photos_folders_top">All folders</string>
+    <string name="photos_video">Video</string>
+
+    <string name="photos_info">Info</string>
+    <string name="photos_play">Play</string>
+    <string name="photos_share">Share</string>
+    <string name="photos_save_short">Save</string>
+    <string name="photos_delete">Delete</string>
+    <string name="photos_delete_photo_title">Delete this photo?</string>
+    <string name="photos_delete_video_title">Delete this video?</string>
+    <plurals name="photos_delete_title">
+        <item quantity="one">Delete %d item?</item>
+        <item quantity="other">Delete %d items?</item>
+    </plurals>
+    <string name="photos_delete_body">It leaves Synology Photos on every device, and the file goes to the recycle bin of its shared folder when that folder keeps one; otherwise it is gone for good.</string>
+    <string name="photos_deleted_one">Deleted.</string>
+    <string name="photos_deleted">%1$s items deleted.</string>
+    <string name="photos_delete_failed">Not deleted</string>
+    <string name="photos_share_preparing">Getting %1$s from the NAS to share…</string>
+    <string name="photos_share_failed">Could not get them to share</string>
+    <string name="photos_saving_many">Saving %1$s to the phone…</string>
+    <string name="photos_saved_many">%1$s saved to the phone.</string>
+    <string name="photos_save_many_failed">Not all saved</string>
+    <string name="photos_close">Close</string>
+    <string name="photos_video_fetching">Getting the video from the NAS: %1$d%%</string>
+    <string name="photos_video_failed">The video could not be fetched.</string>
+    <string name="photos_info_taken">Taken</string>
+    <string name="photos_info_size">Size</string>
+    <string name="photos_info_resolution">Resolution</string>
+    <string name="photos_info_file">File</string>
+    <string name="photos_saving">Saving %1$s</string>
+    <string name="photos_saved">%1$s saved on the phone</string>
+    <string name="photos_save_failed">%1$s could not be saved</string>
+    <string name="photos_page_of">%1$d of %2$d</string>
+</resources>

@@ -1,0 +1,115 @@
+{
+  "_comment": "Nasvue's changelog, newest first, shown at /changelog/ by web/site/build.py. Add each version given to Google Play (versionName and versionCode of app/build.gradle.kts), in plain words for people who use the app: only what they see and care about, never code, functions, APIs or other technical detail.",
+  "versions": [
+    {
+      "version": "0.4.1",
+      "code": 9,
+      "date": "2026-12-13",
+      "track": "Closed testing",
+      "notes": [
+        "No more ads, in any plan. Pro stays one purchase for life.",
+        "The app now talks only to your NAS, and to Google Play for Pro and updates: no crash reports, no analytics, no server of ours.",
+        "Instant alerts are gone; Phone alerts still check your NAS about every 15 minutes. If you had turned Instant alerts on, the app removes their webhook from your NAS.",
+        "An address typed with https:// in front now signs in."
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "code": 8,
+      "date": "2026-12-13",
+      "track": "Production",
+      "notes": [
+        "Files: search a folder and the folders in it, see a folder's size, make a ZIP and extract archives.",
+        "Edit text files on your NAS in the app's own editor, with colours for code and settings files.",
+        "Container Manager: update an image, import one from your phone and change a container's settings.",
+        "Install DSM updates from the app, and choose how DSM updates itself.",
+        "Security: choose who must sign in with 2-factor, how long DSM keeps a session, and see who is connected now.",
+        "Users: password rules, and quotas for users and groups.",
+        "Shared folders: lock and unlock encrypted folders, take snapshots, empty the recycle bin.",
+        "Storage shows the USB drives and SD cards plugged into the NAS, with Eject.",
+        "Save your NAS's configuration backup on your phone.",
+        "Shorter dialogs, all in one style.",
+        "From this version on, a new version on Google Play installs from the app before you go on.",
+        "The welcome pages turn with a swipe on their text too."
+      ]
+    },
+    {
+      "version": "0.3.4",
+      "code": 7,
+      "date": "2026-12-07",
+      "track": "Production",
+      "notes": [
+        "Nasvue is now on Google Play for everyone.",
+        "When the app stops or freezes, the report we get is more precise, so fixes come sooner."
+      ]
+    },
+    {
+      "version": "0.3.3",
+      "code": 6,
+      "date": "2026-12-07",
+      "track": "Internal testing",
+      "notes": [
+        "When the app stops or freezes, the report we get is more precise, so fixes come sooner."
+      ]
+    },
+    {
+      "version": "0.3.2",
+      "code": 5,
+      "date": "2026-12-06",
+      "track": "Internal testing",
+      "notes": [
+        "Long-press photos to choose several, then share, save or delete them.",
+        "Long-press files in a folder to copy, move or delete several at once.",
+        "The photo viewer has a small info icon, with share, save and delete under the photo.",
+        "Quick access: pick your own shortcuts, and tap Quick again to close it.",
+        "SMB Service and QuickConnect open their own pages in the app; packages without one no longer show Open.",
+        "Terminal connects again to NASes that showed a key error."
+      ]
+    },
+    {
+      "version": "0.3.1",
+      "code": 4,
+      "date": "2026-12-06",
+      "track": "Internal testing",
+      "notes": [
+        "The demo has Photos now: a small gallery of places and things, with its albums, places, things, tags and folders.",
+        "In the demo, Logs have entries, the live readings move as on a real NAS, and Monitor shows an hour of history.",
+        "Home says when you are looking at the demo NAS, and where to add your own."
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "code": 3,
+      "date": "2026-12-05",
+      "track": "Internal testing",
+      "notes": [
+        "Try the demo: the first screen opens Nasvue with a sample NAS, so you can see the app before you connect your own. Changes in the demo touch nothing, and every Pro feature is open there."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "code": 2,
+      "date": "2026-12-05",
+      "track": "Internal testing",
+      "notes": [
+        "Every Pro feature free for the first 7 days after you install Nasvue, without ads. The Pro page counts the days left.",
+        "Photos: your Synology Photos library in Nasvue's own gallery: timeline, albums, people, places, folders and the shared space, with a full-screen viewer, zoom and video.",
+        "The bottom bar now shows on every page, also over Accounts and under DSM's own pages.",
+        "Add buttons are round + buttons in the same place on every page.",
+        "DSM's own pages show Nasvue's loading screen instead of a white page.",
+        "DDNS providers no longer show twice.",
+        "The Nasvue logo everywhere in the app."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "code": 1,
+      "date": "2026-12-05",
+      "track": "Internal testing",
+      "notes": [
+        "First version on Google Play: Home with live readings, Storage, Files, Packages, Docker, Monitor, Network, Logs, Download Station, Tasks, Backup, Users, Security and Activity.",
+        "Nasvue Pro, one purchase kept for life on your Google Play account."
+      ]
+    }
+  ]
+}

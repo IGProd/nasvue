@@ -1,0 +1,72 @@
+{
+ "files": [
+  {
+   "name": "Budget 2026.xlsx",
+   "path": "/photo/Budget 2026.xlsx",
+   "isdir": false,
+   "additional": {
+    "size": 48213,
+    "time": {
+     "mtime": 1796263200
+    }
+   }
+  },
+  {
+   "name": "compose.yaml",
+   "path": "/photo/compose.yaml",
+   "isdir": false,
+   "additional": {
+    "size": 681,
+    "time": {
+     "mtime": 1796436000
+    }
+   }
+  },
+  {
+   "name": "Garden.jpg",
+   "path": "/photo/Garden.jpg",
+   "isdir": false,
+   "additional": {
+    "size": 3412778,
+    "time": {
+     "mtime": 1796004000
+    }
+   }
+  },
+  {
+   "name": "Holiday video.mp4",
+   "path": "/photo/Holiday video.mp4",
+   "isdir": false,
+   "additional": {
+    "size": 412334120,
+    "time": {
+     "mtime": 1795485600
+    }
+   }
+  },
+  {
+   "name": "Notes.txt",
+   "path": "/photo/Notes.txt",
+   "isdir": false,
+   "additional": {
+    "size": 350,
+    "time": {
+     "mtime": 1796349600
+    }
+   }
+  },
+  {
+   "name": "Sea at sunset.jpg",
+   "path": "/photo/Sea at sunset.jpg",
+   "isdir": false,
+   "additional": {
+    "size": 4021337,
+    "time": {
+     "mtime": 1795744800
+    }
+   }
+  }
+ ],
+ "total": 6,
+ "offset": 0
+}

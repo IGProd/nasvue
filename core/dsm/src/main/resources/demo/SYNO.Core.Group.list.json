@@ -1,0 +1,20 @@
+{
+ "groups": [
+  {
+   "name": "administrators",
+   "description": "System default admin group",
+   "gid": 101
+  },
+  {
+   "name": "users",
+   "description": "System default group",
+   "gid": 100
+  },
+  {
+   "name": "family",
+   "description": "Home",
+   "gid": 65536
+  }
+ ],
+ "total": 3
+}

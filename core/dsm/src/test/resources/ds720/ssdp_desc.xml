@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<root xmlns="urn:schemas-upnp-org:device-1-0">
+	<specVersion><major>1</major><minor>0</minor></specVersion>
+	<device>
+		<deviceType>urn:schemas-upnp-org:device:Basic:1</deviceType>
+		<friendlyName>MYNAS (DS720+)</friendlyName>
+		<manufacturer>Synology</manufacturer>
+		<manufacturerURL>https://www.synology.com</manufacturerURL>
+		<modelDescription>Synology NAS</modelDescription>
+		<modelName>DS720+</modelName>
+		<modelNumber>DS720+ 7.4-90080</modelNumber>
+		<modelType>NAS</modelType>
+		<presentationURL>http://192.168.1.50:18500/</presentationURL>
+	</device>
+</root>

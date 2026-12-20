@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="terminal_title">Terminal</string>
+    <string name="terminal_intro">A shell on %1$s over SSH, signed in as %2$s. Pinch to change the text size; touch and hold to select and copy.</string>
+    <string name="terminal_section_ssh">SSH</string>
+    <string name="terminal_ssh">SSH service</string>
+    <string name="terminal_ssh_on">On, port %1$d. DSM lets in accounts of the administrators group.</string>
+    <string name="terminal_ssh_off">Off. Turn it on to use the terminal.</string>
+    <string name="terminal_ssh_loading">Reading DSM\'s SSH settings…</string>
+    <string name="terminal_ssh_failed">DSM did not change SSH:</string>
+    <string name="terminal_ssh_on_title">Turn on SSH?</string>
+    <string name="terminal_ssh_on_body">DSM\'s SSH service lets accounts of the administrators group sign in to the NAS\'s shell. Turn it off here, or in Control Panel &gt; Terminal &amp; SNMP, when you no longer need it.</string>
+    <string name="terminal_ssh_turn_on">Turn on</string>
+    <string name="terminal_connect">Connect</string>
+    <string name="terminal_connect_again">Connect again</string>
+    <string name="terminal_connecting">Connecting to %1$s…</string>
+    <string name="terminal_connected">%1$s on %2$s</string>
+    <string name="terminal_demo">The demo NAS has no shell to open. Add your own NAS from the menu, under Add or switch NAS, to use the Terminal.</string>
+    <string name="terminal_menu">Terminal</string>
+    <string name="terminal_paste">Paste</string>
+    <string name="terminal_keyboard">Show the keyboard</string>
+    <string name="terminal_disconnect">Disconnect</string>
+    <string name="terminal_end_closed">The session ended.</string>
+    <string name="terminal_end_key">Not connected: the NAS\'s key was not trusted, so no password was sent.</string>
+    <string name="terminal_end_refused">DSM refused the sign-in of %1$s over SSH. SSH lets in only accounts of the administrators group, with their DSM password.</string>
+    <string name="terminal_end_unreachable">%1$s did not answer on port %2$d. SSH works on the NAS\'s own network, over a VPN, or through a router that forwards that port.</string>
+    <string name="terminal_end_failed">The SSH session failed: %1$s</string>
+    <string name="terminal_end_unknown">no reason given</string>
+    <string name="terminal_key_new_title">Trust this NAS?</string>
+    <string name="terminal_key_new_body">First SSH connection to %1$s. Its %2$s key has this fingerprint:\n\n%3$s\n\nNasvue remembers it and warns you if it ever changes.</string>
+    <string name="terminal_key_changed_title">The NAS\'s key changed</string>
+    <string name="terminal_key_changed_body">%1$s answered with another SSH key (%2$s):\n\n%3$s\n\nThis happens after DSM is reinstalled or reset, or when someone intercepts the connection. Trust it only if you know why it changed.</string>
+    <string name="terminal_key_trust">Trust</string>
+    <string name="terminal_key_trust_new">Trust the new key</string>
+    <string name="terminal_key_up">Up</string>
+    <string name="terminal_key_down">Down</string>
+    <string name="terminal_key_left">Left</string>
+    <string name="terminal_key_right">Right</string>
+</resources>

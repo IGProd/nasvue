@@ -1,0 +1,23 @@
+{
+ "task_list": [
+  {
+   "task_id": 1,
+   "name": "Photos to the cloud",
+   "state": "backupable",
+   "status": "none",
+   "last_bkp_time": "2026/12/05 02:00",
+   "next_bkp_time": "2026/12/08 02:00",
+   "last_bkp_result": "done"
+  },
+  {
+   "task_id": 2,
+   "name": "Documents to USB",
+   "state": "backupable",
+   "status": "none",
+   "last_bkp_time": "2026/12/04 23:00",
+   "next_bkp_time": "2026/12/11 23:00",
+   "last_bkp_result": "done"
+  }
+ ],
+ "total": 2
+}

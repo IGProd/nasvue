@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nasvue Privacy Policy</title>
+<meta name="description" content="What the Nasvue Android app does with your data: your NAS sign-in stays on your phone, crash reports, ads, purchases and instant alerts.">
+<link rel="canonical" href="https://nasvue.igprod.net/privacy/">
+<meta name="theme-color" content="#0b0f1e">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="preload" href="/assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nasvue">
+<meta property="og:title" content="Nasvue Privacy Policy">
+<meta property="og:description" content="What the Nasvue Android app does with your data: your NAS sign-in stays on your phone, crash reports, ads, purchases and instant alerts.">
+<meta property="og:url" content="https://nasvue.igprod.net/privacy/">
+<meta property="og:image" content="https://nasvue.igprod.net/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top on-dark"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/icon-96.webp" alt="" width="36" height="36">Nasvue</a>
+  <nav class="nav"><a href="/#features">Features</a><a href="/#pro">Pro</a><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy</a></nav>
+  <a class="btn btn-play btn-small" href="https://play.google.com/store/apps/details?id=com.igprod.nasdeck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Get it on Google Play</a>
+</div></header>
+<main id="main">
+<article class="doc"><h1>Nasvue Privacy Policy</h1>
+<p><em>Last updated: December 4, 2026</em></p>
+
+<p>This policy explains what data the Nasvue Android app ("Nasvue", "the app") handles, where it goes and the choices
+you have. Nasvue is made by IGProd (igprod.net). For any privacy question or request, write to
+<a href="mailto:nasvue@igprod.net">nasvue@igprod.net</a> or use the <a href="https://igprod.net/contact">contact form</a>.</p>
+
+<h2 id="in-short">In short</h2>
+<ul>
+  <li>Nasvue talks to your NAS directly. Your NAS address, DSM account and password go only to your NAS, and they stay
+    on your phone, encrypted.</li>
+  <li>IGProd runs no server that receives your NAS data. The only IGProd service the app can use is the push relay of
+    Instant alerts (Nasvue Pro, off until you turn it on), and it keeps nothing.</li>
+  <li>The app sends crash reports to Google (Firebase Crashlytics). The free plan shows ads from Google (AdMob).
+    Purchases go through Google Play.</li>
+</ul>
+
+<h2 id="your-nas-sign-in">Your NAS sign-in</h2>
+<p>When you add a NAS, the app keeps on your phone its address and port, your DSM account name, your password and the
+device token DSM gives for two-step verification. The password and the token are encrypted with a key in your phone's
+Android Keystore, and that key never leaves the phone. Android backups and transfers to a new phone leave this sign-in
+out. The app sends these details only to your NAS, at the address you gave, to sign in. If you trust a self-signed
+certificate, the app keeps its fingerprint so it can recognize your NAS next time.</p>
+
+<h2 id="your-nas-data">Your NAS data</h2>
+<p>What the app shows (storage, files, packages, containers, logs, users, settings and notifications) is read from your
+NAS when you open a screen, and each change you make is sent to your NAS. Files you download are saved on your phone;
+files you upload go from your phone to your NAS. None of it goes to IGProd.</p>
+<p>On your phone, the app also keeps your settings, a history of the actions you took in it (the Activity screen) and the
+last values shown by the widget and the Quick Settings tile. For apps Nasvue has no screen for, it opens DSM's own
+page from your NAS in a window inside the app.</p>
+
+<h2 id="finding-your-nas">Finding your NAS</h2>
+<p>"Find my NAS" looks for NAS devices on the network your phone is connected to. This search stays on your local
+network.</p>
+
+<h2 id="photo-backup-nasvue-pro">Photo backup (Nasvue Pro)</h2>
+<p>Photo backup is off until you turn it on. Then the app reads the photos of your phone's camera folder, and its videos
+if you choose, and copies the new ones to the folder you pick on your NAS, about every 6 hours and when you ask. They go
+straight from your phone to your NAS, over your own connection to it; none of them goes to IGProd or anyone else. The
+app keeps on your phone only which photos it has already copied. Turning Photo backup off stops it; what is on your NAS
+stays there.</p>
+
+<h2 id="phone-alerts-nasvue-pro">Phone alerts (Nasvue Pro)</h2>
+<p>When you turn on Phone alerts, your phone reads your NAS about every 15 minutes and shows new DSM notifications and
+storage problems as phone notifications. Only your phone and your NAS take part.</p>
+
+<h2 id="instant-alerts-nasvue-pro">Instant alerts (Nasvue Pro)</h2>
+<p>Instant alerts are off until you turn them on. Then:</p>
+<ol>
+  <li>Your phone registers with Firebase Cloud Messaging (Google) under its Firebase installation ID, an identifier
+    that lets Google deliver messages to this copy of the app.</li>
+  <li>The app sends that ID to the Nasvue push relay, a small service IGProd runs on Cloudflare Workers. The relay sends
+    a web address back to your phone only, through Firebase Cloud Messaging. The address holds the ID and a signature.</li>
+  <li>The app adds that address to your NAS as a webhook (DSM Control Panel &gt; Notification &gt; Webhooks) and asks DSM
+    to send a test.</li>
+  <li>When DSM sends a notification, your NAS posts its text to the relay, which hands it to Firebase Cloud Messaging for
+    delivery to your phone.</li>
+</ol>
+<p>The relay stores nothing: no ID, no address, no notification text, and it does not log them. Cloudflare and Google
+process each request to deliver it. You choose in DSM which events the webhook sends. When you turn Instant alerts off,
+the app deletes the webhook from your NAS and unregisters your phone from Firebase Cloud Messaging.</p>
+
+<h2 id="crash-reports">Crash reports</h2>
+<p>Nasvue uses Firebase Crashlytics (Google) to learn about crashes and freezes. A report holds the error's stack
+trace, the app version, the device model, the Android version, the device state at that moment (such as free memory)
+and identifiers of this installation (a Crashlytics installation UUID and the Firebase installation ID). The app adds
+nothing of its own to reports: no NAS address, account, password or file. Google keeps reports for 90 days. We use them
+only to fix bugs.</p>
+
+<h2 id="ads-free-plan">Ads (free plan)</h2>
+<p>The free plan shows ads served by Google AdMob. To show and measure ads, and where allowed to personalize them, Google
+may collect your device's advertising ID, IP address, device and app information and how you interact with ads. Where
+the law asks for consent, as in the European Economic Area, the United Kingdom and Switzerland, the app shows Google's
+consent form before ads load, and you can change your choice at any time in Settings &gt; Privacy choices. Nasvue Pro
+has no ads. Learn more in
+<a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener" target="_blank">how Google uses
+information from apps that use its services</a>.</p>
+
+<h2 id="purchases">Purchases</h2>
+<p>Nasvue Pro is a one-time purchase through Google Play. Google handles the payment, and IGProd never sees your card
+details. The app keeps the purchase on your phone to unlock Pro and checks it with Google Play.</p>
+
+<h2 id="what-you-share">What you share</h2>
+<p>Health reports and log exports are made on your phone and go only where you send them with Android's share
+menu.</p>
+
+<h2 id="permissions">Permissions</h2>
+<ul>
+  <li>Internet and network state: to reach your NAS, Google's services and, with Instant alerts, the push relay.</li>
+  <li>Local network: to find and reach a NAS on your network.</li>
+  <li>Notifications: transfers, Phone alerts and Instant alerts.</li>
+  <li>Foreground service and wake lock: so uploads and downloads go on while you use other apps.</li>
+  <li>Photos and videos: Photo backup only, asked when you turn it on.</li>
+  <li>Google Play billing: Nasvue Pro.</li>
+  <li>Advertising ID: ads on the free plan.</li>
+</ul>
+
+<h2 id="keeping-and-deleting-data">Keeping and deleting data</h2>
+<p>What the app keeps is on your phone. Removing a NAS from the app deletes its sign-in, and uninstalling the app
+deletes the rest. Turning Instant alerts off deletes the webhook from your NAS. Crash reports are deleted by Google after
+90 days; to ask for an earlier deletion, write to <a href="mailto:nasvue@igprod.net">nasvue@igprod.net</a>.</p>
+
+<h2 id="children">Children</h2>
+<p>Nasvue is made for people who run a NAS. It is not directed at children under 13.</p>
+
+<h2 id="security">Security</h2>
+<p>Nasvue connects to your NAS over HTTPS unless you turn it off, checks the NAS certificate, and asks you before it
+trusts a self-signed one. Your sign-in is encrypted on your phone, as described above.</p>
+
+<h2 id="changes-to-this-policy">Changes to this policy</h2>
+<p>When the app changes what it does with data, we update this page and the date at the top.</p>
+
+<p>Nasvue is an independent app. It is not made, sponsored or endorsed by Synology Inc. Synology and DSM are
+trademarks of Synology Inc.</p>
+</article>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 IGProd · <a href="mailto:nasvue@igprod.net">nasvue@igprod.net</a></span>
+  <nav><a href="/changelog/">Changelog</a><a href="/privacy/">Privacy policy</a><a href="https://igprod.net">IGProd</a></nav>
+  <p class="legal">Nasvue is an independent app. It is not made, sponsored or endorsed by Synology Inc. Synology and DSM are trademarks of Synology Inc.</p>
+</div></footer>
+</body>
+</html>

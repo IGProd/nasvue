@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name">Nasvue</string>
+    <string name="quick_title">Quick access</string>
+    <string name="quick_files">Files</string>
+    <string name="quick_storage">Storage</string>
+    <string name="quick_docker">Docker</string>
+    <string name="quick_backup">Backup</string>
+    <string name="quick_security">Security</string>
+    <string name="quick_network">Network</string>
+    <string name="quick_tasks">Tasks</string>
+    <string name="quick_monitor">Monitor</string>
+    <string name="quick_photos">Photos</string>
+    <string name="quick_quickconnect">QuickConnect</string>
+    <string name="quick_vpn">VPN Server</string>
+    <string name="quick_edit">Choose the shortcuts</string>
+    <string name="quick_done">Done</string>
+    <plurals name="quick_edit_title">
+        <item quantity="one">Pick up to %1$d shortcut</item>
+        <item quantity="other">Pick up to %1$d shortcuts</item>
+    </plurals>
+    <string name="quick_none">No shortcut yet: tap the pencil to pick some.</string>
+
+    <!-- The Home hamburger's side menu. -->
+    <string name="menu_close">Close menu</string>
+    <string name="menu_monitor">Resource monitor</string>
+    <string name="menu_group_apps">Main Menu</string>
+    <string name="menu_group_control_panel">Control Panel</string>
+    <string name="menu_group_account">Account</string>
+    <string name="menu_packages">Packages</string>
+    <string name="menu_tasks">Scheduled tasks</string>
+    <string name="menu_logs">Logs</string>
+    <string name="menu_terminal">Terminal</string>
+    <string name="menu_users">Users</string>
+    <string name="menu_downloads">Downloads</string>
+    <string name="menu_notifications">Notifications</string>
+    <string name="menu_personal">Personal</string>
+    <string name="menu_pro">Nasvue Pro</string>
+    <string name="menu_accounts">Add or switch NAS</string>
+    <string name="pane_nothing_open">Pages you open show here.</string>
+
+    <!-- The required update: Google Play has a newer Nasvue, which everyone takes, with no "Later". -->
+    <string name="update_title">A new Nasvue is ready</string>
+    <string name="update_body">Update from Google Play to keep using the app. Your NAS, sign-ins and settings stay as they are.</string>
+    <string name="update_now">Update now</string>
+    <string name="update_failed">Google Play could not install the update. Check the connection and the phone\'s free space, then try again.</string>
+</resources>

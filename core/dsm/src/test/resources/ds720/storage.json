@@ -1,0 +1,56 @@
+{
+  "disks": [
+    {
+      "id": "sata1",
+      "model": "WD10EFRX-68FYTN0",
+      "name": "Drive 1",
+      "size_total": "1000204886016",
+      "smart_status": "normal",
+      "status": "normal",
+      "temp": 31
+    },
+    {
+      "id": "sata2",
+      "model": "ST2000VN004-2E4164",
+      "name": "Drive 2",
+      "size_total": "2000398934016",
+      "smart_status": "normal",
+      "status": "normal",
+      "temp": 21
+    }
+  ],
+  "env": {
+    "bay_number": "2",
+    "model_name": "DS720+"
+  },
+  "volumes": [
+    {
+      "device_type": "shr_without_disk_protect",
+      "fs_type": "btrfs",
+      "id": "volume_2",
+      "size": {
+        "free_inode": "0",
+        "total": "1915211816960",
+        "total_device": "1995012308992",
+        "total_inode": "0",
+        "used": "1714557870080"
+      },
+      "status": "attention",
+      "summary_status": "attention"
+    },
+    {
+      "device_type": "shr_without_disk_protect",
+      "fs_type": "btrfs",
+      "id": "volume_1",
+      "size": {
+        "free_inode": "0",
+        "total": "955443662848",
+        "total_device": "995253813248",
+        "total_inode": "0",
+        "used": "553020137472"
+      },
+      "status": "normal",
+      "summary_status": "normal"
+    }
+  ]
+}

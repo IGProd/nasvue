@@ -1,0 +1,6 @@
+{
+ "enable_ssh": true,
+ "enable_telnet": false,
+ "forbid_console": false,
+ "ssh_port": 22
+}

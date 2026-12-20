@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_brand">Nasvue</string>
+    <string name="home_open_menu">Open menu</string>
+    <plurals name="home_notifications">
+        <item quantity="one">Notifications, %1$d unread</item>
+        <item quantity="other">Notifications, %1$d unread</item>
+    </plurals>
+    <string name="home_health_healthy">Healthy</string>
+    <string name="home_health_warning">Warning</string>
+    <string name="home_health_critical">Critical</string>
+    <string name="home_connecting">Connecting…</string>
+    <string name="home_offline">Offline</string>
+    <string name="home_sign_in_needed">Sign in again</string>
+    <string name="home_up_to_date">Up to date</string>
+    <string name="home_update_available">Update available</string>
+    <string name="home_device_line">%1$s · %2$s</string>
+    <string name="home_demo_title">Demo NAS</string>
+    <string name="home_demo_body">Sample data: what you change here is not kept. Add your own NAS from the menu, under Add or switch NAS.</string>
+    <string name="home_system_overview">System Overview</string>
+    <string name="home_cpu">CPU</string>
+    <string name="home_ram">RAM</string>
+    <string name="home_storage">Storage</string>
+    <string name="home_temperature">Temperature</string>
+    <string name="home_temperature_value">%1$d°C</string>
+    <string name="home_uptime">Uptime</string>
+    <plurals name="home_uptime_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="home_uptime_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <plurals name="home_uptime_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <string name="home_live">Live</string>
+    <string name="home_traffic">Network traffic</string>
+    <string name="home_download">Download</string>
+    <string name="home_upload">Upload</string>
+    <string name="home_quick_actions">Quick Actions</string>
+    <string name="home_action_files">Files</string>
+    <string name="home_action_docker">Docker</string>
+    <string name="home_action_backup">Backup</string>
+    <string name="home_action_storage">Storage</string>
+    <string name="home_action_security">Security</string>
+    <string name="home_action_more">More</string>
+    <string name="home_action_packages">Packages</string>
+    <string name="home_action_downloads">Downloads</string>
+    <string name="home_action_logs">Logs</string>
+    <string name="home_action_tasks">Tasks</string>
+    <string name="home_action_terminal">Terminal</string>
+    <string name="home_action_network">Network</string>
+    <string name="home_action_users">Users</string>
+    <string name="home_quick_edit">Edit</string>
+    <string name="home_quick_edit_title">Quick actions</string>
+    <plurals name="home_quick_edit_body">
+        <item quantity="one">Pick up to %1$d place for Home. More shows every place.</item>
+        <item quantity="other">Pick up to %1$d places for Home. More shows every place.</item>
+    </plurals>
+    <string name="home_quick_edit_save">Save</string>
+</resources>

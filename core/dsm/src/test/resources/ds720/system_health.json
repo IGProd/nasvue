@@ -1,0 +1,16 @@
+{
+  "hostname": "MYNAS",
+  "rule": {
+    "description": {
+      "description_format": "{0}",
+      "description_params": [
+        "widget:storage_is_warning"
+      ],
+      "description_use_formatted": false
+    },
+    "id": "storage_is_attention",
+    "priority": 2.2,
+    "type": 1
+  },
+  "uptime": "1:27:4"
+}

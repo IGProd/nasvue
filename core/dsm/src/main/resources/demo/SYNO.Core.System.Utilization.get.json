@@ -1,0 +1,106 @@
+{
+ "cpu": {
+  "15min_load": 95,
+  "1min_load": 53,
+  "5min_load": 84,
+  "device": "System",
+  "other_load": 2,
+  "system_load": 2,
+  "user_load": 4
+ },
+ "disk": {
+  "disk": [
+   {
+    "device": "sata1",
+    "display_name": "Drive 1",
+    "read_access": 3,
+    "read_byte": 64170,
+    "type": "internal",
+    "utilization": 3,
+    "write_access": 46,
+    "write_byte": 856576
+   },
+   {
+    "device": "sata2",
+    "display_name": "Drive 2",
+    "read_access": 0,
+    "read_byte": 0,
+    "type": "internal",
+    "utilization": 0,
+    "write_access": 1,
+    "write_byte": 31402
+   }
+  ],
+  "total": {
+   "device": "total",
+   "read_access": 3,
+   "read_byte": 64170,
+   "utilization": 1,
+   "write_access": 47,
+   "write_byte": 887978
+  }
+ },
+ "lun": [],
+ "memory": {
+  "avail_real": 268504,
+  "avail_swap": 4974596,
+  "buffer": 13300,
+  "cached": 3515716,
+  "device": "Memory",
+  "memory_size": 6291456,
+  "real_usage": 35,
+  "si_disk": 0,
+  "so_disk": 0,
+  "swap_usage": 11,
+  "total_real": 5914756,
+  "total_swap": 5648300
+ },
+ "network": [
+  {
+   "device": "total",
+   "rx": 626636,
+   "tx": 40804
+  },
+  {
+   "device": "eth0",
+   "rx": 626636,
+   "tx": 40804
+  },
+  {
+   "device": "eth1",
+   "rx": 0,
+   "tx": 0
+  }
+ ],
+ "space": {
+  "total": {
+   "device": "total",
+   "read_access": 3,
+   "read_byte": 64170,
+   "utilization": 0,
+   "write_access": 72,
+   "write_byte": 1327104
+  },
+  "volume": [
+   {
+    "device": "dm-0",
+    "display_name": "volume1",
+    "read_access": 3,
+    "read_byte": 64170,
+    "utilization": 1,
+    "write_access": 72,
+    "write_byte": 1327104
+   },
+   {
+    "device": "dm-2",
+    "display_name": "volume2",
+    "read_access": 0,
+    "read_byte": 0,
+    "utilization": 0,
+    "write_access": 0,
+    "write_byte": 0
+   }
+  ]
+ },
+ "time": 1796236273
+}

@@ -1,0 +1,82 @@
+{
+ "user_quota": [
+  {
+   "volume": "/volume1",
+   "quota_status": "v1",
+   "deduped": false,
+   "support_share_quota": true,
+   "shares": [
+    {
+     "name": "backup",
+     "description": "",
+     "quota": 0,
+     "used": 0,
+     "group_limit": 0
+    },
+    {
+     "name": "docker",
+     "description": "Containers",
+     "quota": 0,
+     "used": 0,
+     "group_limit": 0
+    },
+    {
+     "name": "homes",
+     "description": "User homes",
+     "quota": 102400,
+     "used": 18432,
+     "group_limit": 0
+    },
+    {
+     "name": "media",
+     "description": "Films and music",
+     "quota": 0,
+     "used": 245760,
+     "group_limit": 0
+    },
+    {
+     "name": "photo",
+     "description": "Family photos",
+     "quota": 0,
+     "used": 61440,
+     "group_limit": 204800
+    }
+   ]
+  }
+ ],
+ "group_quota": [
+  {
+   "volume": "/volume1",
+   "quota_status": "v1",
+   "deduped": false,
+   "support_share_quota": true,
+   "shares": [
+    {
+     "name": "backup",
+     "description": "",
+     "quota": 0
+    },
+    {
+     "name": "docker",
+     "description": "Containers",
+     "quota": 0
+    },
+    {
+     "name": "homes",
+     "description": "User homes",
+     "quota": 0
+    },
+    {
+     "name": "media",
+     "description": "Films and music",
+     "quota": 0
+    },
+    {
+     "name": "photo",
+     "description": "Family photos",
+     "quota": 204800
+    }
+   ]
+  }
+ ]
+}

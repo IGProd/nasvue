@@ -1,0 +1,19 @@
+{"packages": [
+  {"id": "ContainerManager", "name": "Container Manager", "version": "24.0.2-1606",
+   "additional": {"status": "running", "startable": true, "description": "Run apps in containers", "dsm_apps": "SYNO.SDS.ContainerManager.Application",
+                  "maintainer": "Synology Inc.", "installed_info": {"is_broken": false}}},
+  {"id": "SynologyPhotos", "name": "Synology Photos", "version": "1.8.2-10090",
+   "additional": {"status": "running", "startable": true, "description": "Your photos and videos", "dsm_apps": "SYNO.Foto.AppInstance",
+                  "maintainer": "Synology Inc.", "installed_info": {"is_broken": false}}},
+  {"id": "SynologyDrive", "name": "Synology Drive Server", "version": "4.1.0-28000",
+   "additional": {"status": "running", "startable": true, "description": "Sync and share", "dsm_apps": "SYNO.SDS.Drive.Application",
+                  "maintainer": "Synology Inc.", "installed_info": {"is_broken": false}}},
+  {"id": "HyperBackup", "name": "Hyper Backup", "version": "4.1.2-4041",
+   "additional": {"status": "running", "startable": true, "description": "Back up your data", "dsm_apps": "SYNO.SDS.Backup.Application",
+                  "maintainer": "Synology Inc.", "installed_info": {"is_broken": false}}},
+  {"id": "DownloadStation", "name": "Download Station", "version": "4.0.5-4920",
+   "additional": {"status": "stop", "startable": true, "description": "Download files", "dsm_apps": "SYNO.SDS.DownloadStation.Application",
+                  "maintainer": "Synology Inc.", "installed_info": {"is_broken": false}}},
+  {"id": "Node.js_v20", "name": "Node.js v20", "version": "20.20.2-1018",
+   "additional": {"status": "running", "startable": false, "dsm_apps": "", "maintainer": "Synology Inc.", "installed_info": {"is_broken": false}}}
+], "total": 6}

@@ -1,0 +1,45 @@
+{
+ "shares": [
+  {
+   "name": "docker",
+   "vol_path": "/volume1",
+   "desc": "Containers",
+   "enable_recycle_bin": false,
+   "encryption": 0,
+   "support_snapshot": true
+  },
+  {
+   "name": "homes",
+   "vol_path": "/volume1",
+   "desc": "User homes",
+   "enable_recycle_bin": true,
+   "encryption": 0,
+   "support_snapshot": true
+  },
+  {
+   "name": "media",
+   "vol_path": "/volume1",
+   "desc": "Films and music",
+   "enable_recycle_bin": true,
+   "encryption": 0,
+   "support_snapshot": true
+  },
+  {
+   "name": "photo",
+   "vol_path": "/volume1",
+   "desc": "Family photos",
+   "enable_recycle_bin": true,
+   "enable_share_cow": true,
+   "encryption": 0,
+   "support_snapshot": true
+  },
+  {
+   "name": "backup",
+   "vol_path": "/volume1",
+   "desc": "Backups",
+   "enable_recycle_bin": false,
+   "encryption": 1,
+   "support_snapshot": true
+  }
+ ]
+}

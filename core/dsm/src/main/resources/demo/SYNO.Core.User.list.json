@@ -1,0 +1,35 @@
+{
+ "users": [
+  {
+   "name": "admin",
+   "description": "System default user",
+   "email": "",
+   "expired": "now"
+  },
+  {
+   "name": "demo",
+   "description": "Demo account",
+   "email": "",
+   "expired": "normal"
+  },
+  {
+   "name": "nadia",
+   "description": "",
+   "email": "nadia@example.com",
+   "expired": "normal"
+  },
+  {
+   "name": "yousef",
+   "description": "",
+   "email": "yousef@example.com",
+   "expired": "normal"
+  },
+  {
+   "name": "guest",
+   "description": "Guest",
+   "email": "",
+   "expired": "now"
+  }
+ ],
+ "total": 5
+}

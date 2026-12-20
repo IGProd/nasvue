@@ -1,0 +1,40 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Phone alerts (Settings > Phone alerts, Pro): asked for when the owner turns them on. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Photo backup reads the camera folder (DCIM): photos, and videos when the owner chooses them. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <!-- Android 14+: the owner may pick some photos only; the backup needs them all, so it asks again then. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <application>
+        <!-- The Quick Settings tile (Pro): the NAS in use, its health and CPU; a tap opens the app. -->
+        <service
+            android:name="com.igprod.solaris.feature.settings.tile.NasTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_nasdeck"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- The home-screen widget (Pro): health, CPU, memory and storage of the NAS in use. -->
+        <receiver
+            android:name="com.igprod.solaris.feature.settings.widget.NasWidget"
+            android:exported="false"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/nas_widget" />
+        </receiver>
+    </application>
+</manifest>
